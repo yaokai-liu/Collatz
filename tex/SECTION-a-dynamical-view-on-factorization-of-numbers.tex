@@ -24,10 +24,10 @@ be one of factorization difference matrix of pair $(\mathcal{P}, \mathcal{Q})$.
 	Here $\mathcal{P}^{\sharp} = \mathcal{P} / \rad\mathcal{P}$.
 \end{example}
 \begin{example}\label{exa:power-diff-to-dynamical-system}
-	Suppose $\alpha, \beta \in \mathbb{N}_{\ge2}$ are coprime. For given $C \in \mathbb{Z}$, the equation $\beta^{B} - \alpha^{A} = C$ possesses an integer solution $A, B$ if and only if $\exists n \in \mathbb{N}$ and $\bm{a}, \bm{b} \in \mathbb{N}^{n}$ such that when $p_k = \beta^{b_k}$, $q_k = \alpha^{a_k}$, there is $\abs{\det\bm{M}} = C$.
+	Suppose $\alpha, \beta \in \mathbb{N}_{\ge2}$ are coprime. For given $C \in \mathbb{Z}$, the equation $\beta^{B} - \alpha^{A} = C$ possesses an integer solution $A, B$ if and only if $\exists n \in \mathbb{N}$ and $\bm{a}, \bm{b} \in \mathbb{N}^{n}$ such that when $p_k = \beta^{b_k}$, $q_k = \alpha^{a_k}$, there is $C = \det\bm{M}$.
 \end{example}
 \begin{example}\label{exa:collatz-cycle-system} 
-	For $p_k$ be the power of number $2$ and $q_k = 3$, the classic Collatz system has a non-trivial cycle if and only if $\forall n \ge 1$, $\forall \bm{r} \in \mathbb{Z}^{n} - \{(1, 1, \cdots, 1)\}$ there is $\bm{M}\bm{r} \ne (1, 1, \cdots, 1)$.
+	For $p_k$ be the power of number $2$ and $q_k = 3$, the classic Collatz system has a non-trivial cycle if and only if $\forall n \ge 1$, $\forall \bm{r} \in \mathbb{Z}_{\ge 1}^{n} - \{(1, 1, \cdots, 1)\}$ there is $\bm{M}\bm{r} \ne (1, 1, \cdots, 1)$.
 \end{example}
 % \cref{exa:power-diff-to-dynamical-system} posits a perspective: given a constant $C$, we can derive solutions $A$ and $B$ by searching for partitions of the exponents.
 % Indeed, as established by the analysis in the preceding sections, every equation of the form presented in \cref{exa:power-diff-to-dynamical-system} corresponds to a specific "top branch" of a certain $t$-periodic power-difference dynamical system.

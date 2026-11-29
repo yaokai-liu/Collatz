@@ -90,7 +90,8 @@ Without special state, we will always suppose the $x > 1$ in $\log_{a, b}x$ and 
     If $c \mid a$ and $a \mid b$, then $\val_{c}b \ge \val_{c}a \cdot \val_{a}b$.
 \end{proposition}
 \begin{definition}\label{def:radical}
-    Define $\rad a = \prod_{p \in \mathbb{P}}^{p \mid a}p$ as the radical of $a$. Given $S\subset\mathbb{N}$, define $\Omega(S\mid a) = \{p \in S: p \mid a\}$ as all factors of $a$ in $S$. If $S = \mathcal{P}$, we call $\Omega(\mathbb{P}\mid a)$ radical set of $a$.
+    Define $\rad a = \prod_{p \in \mathbb{P}}^{p \mid a}p$ as the radical of $a$. Given $S\subset\mathbb{N}$, define $\Omega(S\mid a) = \{p \in S: p \mid a\}$ as all factors of $a$ in $S$. If $S = \mathbb{P}$, we call $\Omega(\mathbb{P}\mid a)$ radical set of $a$.
+    Define $a^{\sharp} = \frac{a}{\rad a}$ called the powerful part of $a$.
 \end{definition}
 \begin{definition}\label{def:filtered-radical-powers}
     Define $\raf_{a}b = \prod_{p \in \Omega(\mathbb{P}\mid a)}\pow(p\mid b)$ as the filtered radical power of $b$ with respect to $a$. And we also call it the $a$-filtered radical powers of $b$ or the radical $a$-part of $b$. Specially, we define $\raf_{1}b = 1$.
@@ -160,96 +161,99 @@ Without special state, we will always suppose the $x > 1$ in $\log_{a, b}x$ and 
     Given $a \in \mathbb{N}_{\ge 1}$. Denote $\nu(a) = \max\{ \val_{p} a \mid p\in\mathbb{P}\}$ and $\omega(a) = \card\Omega(\mathbb{P}\mid a)$ called the radical height and the radical width of $a$.
 \end{definition}
 
-% Now let's introduce a kind of count function on infinite subsets of $\mathbb{N}$ from analytic number theory. Given $A \subset N$ that $\card{A} = \infty$ and $\forall a\in A$, $a > 1$.
-% \begin{definition}
-%     Define $\pi(A;x) = \card\{ A \le x \}$ that $x\in\mathbb{R}_{>1}$. And we define the Perron form
-%     \[\widetilde{\pi}(A;x) = \left\{\begin{aligned}
-%     &\pi(A;x), && x\not\in A, \\
-%     &\frac{1}{2}\left[\pi(A;x^{-}) + \pi(A;x^{+})\right], && x\in A.
-% \end{aligned}\right.\]
-% \end{definition}
-% \begin{proposition}
-%     $\sum_{t\in A}^{t\le x}f(t) = \int_{1}^{x}f(t)\rmd{\pi(A;t)}$.
-% \end{proposition}
-% \begin{proposition}
-%     $\pi(A\cup B;x) = \pi(A;x) + \pi(B; x) - \pi(A\cap B; x)$. So does for $\widetilde{\pi}(A;x)$.
-% \end{proposition}
-% \begin{definition}
-%     Define $D(A;s) = \sum_{x\in A}x^{-s}$ as the Dirichlet series of $A$.
-% \end{definition}
-% \begin{proposition}
-%     $D(aA;s) = a^{-s}D(A;s)$.
-% \end{proposition}
-% \begin{proposition}
-%     If $A\otimes B$ is uniqe decomposed, then we have
-%     \[ D(A \otimes B; s) = D(A;s)\cdot D(B;s). \]
-% \end{proposition}
-% \begin{theorem}\label{thm:count-function-from-dirichlet-series}
-%     For large enough $c > 0$, we have
-%     \[ \widetilde{\pi}(A;x) = \frac{1}{2\pi\rmi}\int_{c-\rmi\infty}^{c+\rmi\infty}D(A;s)\frac{x^{s}}{s}\rmd{s}. \]
-% \end{theorem}
-% \begin{lemma}[Perron's formula]
-% For $y > 0$, we have
-% \[ P(x) = \frac{1}{2\pi\rmi}\int_{c-\rmi\infty}^{c+\rmi\infty}\frac{x^{s}}{s}\rmd s = \left\{\begin{aligned}
-%     &1, &&y > 1,\\
-%     &1/2, &&y = 1,\\
-%     &0, &&y < 1.
-% \end{aligned}\right. \]
-% \end{lemma}
-% \begin{proof}[Proof of \cref{thm:count-function-from-dirichlet-series}]
-%     \begin{align*}
-%         &\frac{1}{2\pi\rmi}\int_{c-\rmi\infty}^{c+\rmi\infty}D(A;s)\frac{x^{s}}{s}\rmd s \\
-%         =&\frac{1}{2\pi\rmi}\int_{c-\rmi\infty}^{c+\rmi\infty}\sum_{t\in A}t^{-s}\frac{x^{s}}{s}\rmd s \\
-%         =&\sum_{t\in A}\frac{1}{2\pi\rmi}\int_{c-\rmi\infty}^{c+\rmi\infty}\left(\frac{x}{t}\right)^{s}\frac{1}{s}\rmd s \\
-%         =&\sum_{t\in A}P(x/t) \\
-%         =&\widetilde{\pi}(A;x).
-%     \end{align*}
-% \end{proof}
-% \begin{definition}
-%     Define $\Pi(A;x) = \sum_{m=1}^{\infty}\frac{1}{m}\pi(A;x^{1/m})$ and also the Perron form $\widetilde{\Pi}(A;x) = \sum_{m=1}^{\infty}\frac{1}{m}\widetilde{\pi}(A;x^{1/m})$.
-% \end{definition}
-% \begin{definition}
-%     For $s > 0$, we define $L(A;s) = \prod_{x\in A}(1-x^{-s})^{-1}$.
-% \end{definition}
-% \begin{proposition}
-%     $\ln L(A;s) = \sum_{m=1}^{\infty}\frac{1}{m}\sum_{x\in A}x^{-sm} = s\int_{1}^{\infty}\frac{\Pi(A;x)}{x^{s+1}}\rmd x$.
-% \end{proposition}
-% \begin{proof}
-% At first, we have
-% \[ \ln L(A;s) = -\sum_{x\in A}\ln(1 - x^{-s}) = \sum_{x\in A}-\ln(1 - x^{-s}). \]
-% From Maclaurin's formula, $- \ln (1 - z) = \sum_{m=1}^{\infty}\frac{x^{m}}{m}$, we have
-% \begin{align*}
-%     \ln L(A;s) &= \sum_{x\in A}\sum_{m=1}^{\infty}\frac{x^{-sm}}{m} = \sum_{m=1}^{\infty}\frac{1}{m}\sum_{x\in A}x^{-sm} \\
-%     &= \sum_{m=1}^{\infty}\frac{1}{m}\int_{1}^{\infty}x^{-sm}\rmd\pi(A;x) \\
-%     &= \sum_{m=1}^{\infty}\frac{1}{m}\int_{1}^{\infty}x^{-s}\rmd\pi(A;x^{1/m}) \\
-%     &= \int_{1}^{\infty}x^{-s}\rmd\left(\sum_{m=1}^{\infty}\frac{1}{m}\pi(A;x^{1/m})\right) \\
-%     &= \int_{1}^{\infty}x^{-s}\rmd\Pi(A;x)
-% \end{align*}
-% According the rule of integration by parts, we have
-% \begin{align*}
-%     \ln L(A;s) &= \left[x^{-s}\Pi(A;x)\right]\bigg\vert_{1}^{\infty} - \int_{1}^{\infty}\Pi(A;x)\rmd x^{-s} = s\int_{1}^{\infty}\frac{\Pi(A;x)}{x^{s+1}}\rmd x.
-% \end{align*}
-% \end{proof}
-% \begin{theorem}
-%     Let $\mu(m)$ be the Möbius function, for $c > 0$ large enough, we have
-%     \[ \widetilde{\pi}(A;x) = \frac{1}{2\pi\rmi}\sum_{m=1}^{\infty}\frac{\mu(m)}{m}\int_{c-\rmi\infty}^{c+\rmi\infty}\ln{L(A;ms)}\frac{x^{s}}{s}\rmd s. \]
-% \end{theorem}
-% \begin{proof}
-%     Since we have Perron's formula, we are supported to have
-% \begin{align*}
-%     &\frac{1}{2\pi\rmi}\int_{c-\rmi\infty}^{c+\rmi\infty}\ln{L(A;s)}\frac{x^{s}}{s}\rmd s \\
-%     =&\frac{1}{2\pi\rmi}\int_{c-\rmi\infty}^{c+\rmi\infty}\sum_{t\in A}\sum_{m=1}^{\infty}\frac{t^{-sm}}{m}\left(\frac{x^{s}}{s}\right)\rmd s \\
-%     =&\sum_{m=1}^{\infty}\sum_{t\in A}\frac{1}{m}\left[ \frac{1}{2\pi\rmi}\int_{c-\rmi\infty}^{c+\rmi\infty}\left(\frac{x}{t^{m}}\right)^{s}\frac{1}{s}\rmd s \right] \\
-%     =&\sum_{m=1}^{\infty}\sum_{t\in A}\frac{1}{m}P(x/t^{m}) \\
-%     % =&\sum_{m=1}^{\infty}\frac{1}{m}\card\{t\in A \mid \frac{x}{t^{m}} > 1 \} \\
-%     % =&\sum_{m=1}^{\infty}\frac{1}{m}\card\{t\in A \mid t^{m} < x \} \\
-%     =&\sum_{m=1}^{\infty}\frac{1}{m}\widetilde{\pi}(A;x^{1/m}) \\
-%     =&\widetilde{\Pi}(A;x).
-% \end{align*}
-% Using the Möbius inversion, we have
-% \begin{align*}
-%     \widetilde{\pi}(A;x) &= \sum_{m=1}^{\infty}\frac{\mu(m)}{m}\widetilde{\Pi}(A;x^{1/m}) \\
-%     &= \sum_{m=1}^{\infty}\frac{\mu(m)}{m}\left[ \frac{1}{2\pi\rmi}\int_{c-\rmi\infty}^{c+\rmi\infty}\ln{L(A;s)}\frac{x^{s/m}}{s}\rmd s \right] \\
-%     &= \frac{1}{2\pi\rmi}\sum_{m=1}^{\infty}\frac{\mu(m)}{m}\int_{c-\rmi\infty}^{c+\rmi\infty}\ln{L(A;ms)}\frac{x^{s}}{s}\rmd s.
-% \end{align*}
-% \end{proof}
+Now let's introduce a kind of count function on infinite subsets of $\mathbb{N}$ from analytic number theory. Given $A \subset N$ that $\card{A} = \infty$ and $\forall a\in A$, $a > 1$.
+\begin{definition}
+    Define $\pi(A;x) = \card\{ A \le x \}$ that $x\in\mathbb{R}_{>1}$. And we define the Perron form
+    \[\widetilde{\pi}(A;x) = \left\{\begin{aligned}
+    &\pi(A;x), && x\not\in A, \\
+    &\frac{1}{2}\left[\pi(A;x^{-}) + \pi(A;x^{+})\right], && x\in A.
+\end{aligned}\right.\]
+\end{definition}
+\begin{proposition}
+    $\sum_{t\in A}^{t\le x}f(t) = \int_{1}^{x}f(t)\rmd{\pi(A;t)}$.
+\end{proposition}
+\begin{proposition}
+    $\pi(A\cup B;x) = \pi(A;x) + \pi(B; x) - \pi(A\cap B; x)$. So does for $\widetilde{\pi}(A;x)$.
+\end{proposition}
+\begin{definition}
+    Define $D(A;s) = \sum_{x\in A}x^{-s}$ as the Dirichlet series of $A$.
+\end{definition}
+\begin{proposition}
+    $D(aA;s) = a^{-s}D(A;s)$.
+\end{proposition}
+\begin{proposition}
+    If $A\otimes B$ is uniqe decomposed, then we have
+    \[ D(A \otimes B; s) = D(A;s)\cdot D(B;s). \]
+\end{proposition}
+\begin{theorem}\label{thm:count-function-from-dirichlet-series}
+    For large enough $c > 0$, we have
+    \[ \widetilde{\pi}(A;x) = \frac{1}{2\pi\rmi}\int_{c-\rmi\infty}^{c+\rmi\infty}D(A;s)\frac{x^{s}}{s}\rmd{s}. \]
+\end{theorem}
+\begin{lemma}[Perron's formula]
+For $y > 0$, we have
+\[ P(x) = \frac{1}{2\pi\rmi}\int_{c-\rmi\infty}^{c+\rmi\infty}\frac{x^{s}}{s}\rmd s = \left\{\begin{aligned}
+    &1, &&y > 1,\\
+    &1/2, &&y = 1,\\
+    &0, &&y < 1.
+\end{aligned}\right. \]
+\end{lemma}
+\begin{proof}[Proof of \cref{thm:count-function-from-dirichlet-series}]
+    \begin{align*}
+        &\frac{1}{2\pi\rmi}\int_{c-\rmi\infty}^{c+\rmi\infty}D(A;s)\frac{x^{s}}{s}\rmd s \\
+        =&\frac{1}{2\pi\rmi}\int_{c-\rmi\infty}^{c+\rmi\infty}\sum_{t\in A}t^{-s}\frac{x^{s}}{s}\rmd s \\
+        =&\sum_{t\in A}\frac{1}{2\pi\rmi}\int_{c-\rmi\infty}^{c+\rmi\infty}\left(\frac{x}{t}\right)^{s}\frac{1}{s}\rmd s \\
+        =&\sum_{t\in A}P(x/t) \\
+        =&\widetilde{\pi}(A;x).
+    \end{align*}
+\end{proof}
+\begin{definition}
+    Define count function $\Pi(A;x)$ and its Perron's form $\widetilde{\Pi}(A;x)$ with
+    \begin{align*}
+        \Pi(A;x) &= \sum_{m=1}^{\infty}\frac{1}{m}\pi(A;x^{1/m}), & \widetilde{\Pi}(A;x) &= \sum_{m=1}^{\infty}\frac{1}{m}\widetilde{\pi}(A;x^{1/m}).
+    \end{align*}
+\end{definition}
+\begin{definition}
+    For $s > 0$, we define $L(A;s) = \prod_{x\in A}(1-x^{-s})^{-1}$.
+\end{definition}
+\begin{proposition}
+    $\ln L(A;s) = \sum_{m=1}^{\infty}\frac{1}{m}\sum_{x\in A}x^{-sm} = s\int_{1}^{\infty}\frac{\Pi(A;x)}{x^{s+1}}\rmd x$.
+\end{proposition}
+\begin{proof}
+At first, we have
+\[ \ln L(A;s) = -\sum_{x\in A}\ln(1 - x^{-s}) = \sum_{x\in A}-\ln(1 - x^{-s}). \]
+From Maclaurin's formula, $- \ln (1 - z) = \sum_{m=1}^{\infty}\frac{x^{m}}{m}$, we have
+\begin{align*}
+    \ln L(A;s) &= \sum_{x\in A}\sum_{m=1}^{\infty}\frac{x^{-sm}}{m} = \sum_{m=1}^{\infty}\frac{1}{m}\sum_{x\in A}x^{-sm} \\
+    &= \sum_{m=1}^{\infty}\frac{1}{m}\int_{1}^{\infty}x^{-sm}\rmd\pi(A;x) \\
+    &= \sum_{m=1}^{\infty}\frac{1}{m}\int_{1}^{\infty}x^{-s}\rmd\pi(A;x^{1/m}) \\
+    &= \int_{1}^{\infty}x^{-s}\rmd\left(\sum_{m=1}^{\infty}\frac{1}{m}\pi(A;x^{1/m})\right) \\
+    &= \int_{1}^{\infty}x^{-s}\rmd\Pi(A;x)
+\end{align*}
+According the rule of integration by parts, we have
+\begin{align*}
+    \ln L(A;s) &= \left[x^{-s}\Pi(A;x)\right]\bigg\vert_{1}^{\infty} - \int_{1}^{\infty}\Pi(A;x)\rmd x^{-s} = s\int_{1}^{\infty}\frac{\Pi(A;x)}{x^{s+1}}\rmd x.
+\end{align*}
+\end{proof}
+\begin{theorem}\label{thm:counter-function-with-perron-formula}
+    Let $\mu(m)$ be the Möbius function, for $c > 0$ large enough, we have
+    \[ \widetilde{\pi}(A;x) = \frac{1}{2\pi\rmi}\sum_{m=1}^{\infty}\frac{\mu(m)}{m}\int_{c-\rmi\infty}^{c+\rmi\infty}\ln{L(A;ms)}\frac{x^{s}}{s}\rmd s. \]
+\end{theorem}
+\begin{proof}
+    Since we have Perron's formula, we are supported to have
+\begin{align*}
+    &\frac{1}{2\pi\rmi}\int_{c-\rmi\infty}^{c+\rmi\infty}\ln{L(A;s)}\frac{x^{s}}{s}\rmd s \\
+    =&\frac{1}{2\pi\rmi}\int_{c-\rmi\infty}^{c+\rmi\infty}\sum_{t\in A}\sum_{m=1}^{\infty}\frac{t^{-sm}}{m}\left(\frac{x^{s}}{s}\right)\rmd s \\
+    =&\sum_{m=1}^{\infty}\sum_{t\in A}\frac{1}{m}\left[ \frac{1}{2\pi\rmi}\int_{c-\rmi\infty}^{c+\rmi\infty}\left(\frac{x}{t^{m}}\right)^{s}\frac{1}{s}\rmd s \right] \\
+    =&\sum_{m=1}^{\infty}\sum_{t\in A}\frac{1}{m}P(x/t^{m}) \\
+    % =&\sum_{m=1}^{\infty}\frac{1}{m}\card\{t\in A \mid \frac{x}{t^{m}} > 1 \} \\
+    % =&\sum_{m=1}^{\infty}\frac{1}{m}\card\{t\in A \mid t^{m} < x \} \\
+    =&\sum_{m=1}^{\infty}\frac{1}{m}\widetilde{\pi}(A;x^{1/m}) \\
+    =&\widetilde{\Pi}(A;x).
+\end{align*}
+Using the Möbius' inversion, we have
+\begin{align*}
+    \widetilde{\pi}(A;x) &= \sum_{m=1}^{\infty}\frac{\mu(m)}{m}\widetilde{\Pi}(A;x^{1/m}) \\
+    &= \sum_{m=1}^{\infty}\frac{\mu(m)}{m}\left[ \frac{1}{2\pi\rmi}\int_{c-\rmi\infty}^{c+\rmi\infty}\ln{L(A;s)}\frac{x^{s/m}}{s}\rmd s \right] \\
+    &= \frac{1}{2\pi\rmi}\sum_{m=1}^{\infty}\frac{\mu(m)}{m}\int_{c-\rmi\infty}^{c+\rmi\infty}\ln{L(A;ms)}\frac{x^{s}}{s}\rmd s.
+\end{align*}
+\end{proof}

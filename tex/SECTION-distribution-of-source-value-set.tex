@@ -5,7 +5,7 @@
 
 \begin{theorem}\label{thm:finite-layers-le-M}
 	Suppose $b\not\rightsquigarrow b$.
-	$\forall M > 0$, $\exists H > 0$ depends on $M$ such that $\forall n \ge H$, there is $\card\{ \mathbb{S}_{n}(b)\le M \} = 0$.
+	$\forall M > 0$, $\exists H > 0$ depends on $M$ such that $\forall n \ge H$, there is $\{ \mathbb{S}_{n}(b)\le M \} = \varnothing$.
 \end{theorem}
 \begin{proof}
 	Since $b\not\rightsquigarrow b$, thus $\forall i, j \ge 0$, $\mathbb{S}_{i}(b)\cap \mathbb{S}_{j}(b) = \varnothing$.
@@ -19,23 +19,33 @@
 \end{corollary}
 \cref{thm:finite-layers-le-M} Tell us that we can explore how $H$ increase with $M$ and the density of $\mathbb{S}(b)$ to predic how many top branches in this system. From result in \cref{sec:collatz-character-and-collatz-core}, we can resolve the $H$ and calculate how many source values less than $M$.
 
-% \begin{lemma}
-% 	$\card\{ \mathbb{S}_{1}(a) < M \} = \left\lfloor \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor a} \right\rfloor$. Of course, we need $\frac{\alpha M + \gamma}{\cor a} > 1$.
-% \end{lemma}
+\begin{theorem}\label{thm:all-source-value-set-are-same-order}
+	$\forall a, b \in \widehat{\mathbb{N}}_\beta - \mathbb{S}_{\infty}$, we have $\lim_{M\to\infty}\frac{\card\{\mathbb{S}(a) \le M\}}{\card\{\mathbb{S}(b) \le M\}} > 0$.
+\end{theorem}
+
+\begin{lemma}
+	For $a \in \widehat{\mathbb{N}}_\beta - \mathbb{S}_{\infty}$, we have
+	\[ \left\lfloor \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a} \right\rfloor - 1 \le \card\{ \mathbb{S}_{1}(a) < M \} \le \left\lfloor \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a} \right\rfloor. \]
+	Here we need $ M > (\cor a - \gamma) / \alpha$.
+\end{lemma}
+\begin{proof}
+	From \cref{thm:layers-of-reduce-space-and-source-value-set}, we have $A_k \in \{ \mathbb{S}_{1}(a) < M \} \Longleftrightarrow \frac{1}{\alpha}\beta^{k\Phi_1}\cdot \cor a - \frac{\gamma}{\alpha} < M$. Thus $k < \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor a}$. Notice that $\cor a = a \cdot \beta^{\chr a}$and $\chr a \le \Phi_1$.
+	Thus $k = \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor a}\right\rfloor = \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a} - \frac{\chr a}{\Phi_1}\right\rfloor \ge \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a}\right\rfloor - 1$. But $\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor a} \le \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a}$, thus $k \le \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a}\right\rfloor$.
+\end{proof}
 % \begin{lemma}
 % 	let $H(a; M) = \min\{n\in\mathbb{N}  \mid \{\mathbb{S}_{n}(a) \le M \} = \varnothing \}$, then for simple system, we have
 % 	\[ \lfloor\frac{1}{\Phi_1}\log_{\beta}(\alpha^{2} M + \alpha\gamma + \gamma)\rfloor - 2 \le H(a; M) \le \lfloor\frac{1}{\Phi_1}\log_{\beta}(\alpha^{2} M + \alpha\gamma + \gamma)\rfloor - 1 \]
 % \end{lemma}
-% \begin{lemma}
-% 	Given $a, b\in\widehat{\mathbb{N}}_{\beta} - \mathbb{S}_{\infty}$, we have $\lim_{N\to\infty}\frac{\card\{\mathbb{S}_{1}(a) \le M\}}{\card\{\mathbb{S}_{1}(b) \le M\}} = 1$.
-% \end{lemma}
-% For simple systems, there is
-% \begin{corollary}
-% 	$\forall a, b \in \widehat{\mathbb{N}}_\beta - \mathbb{S}_{\infty}$, we have $\lim_{N\to\infty}\frac{\card\{\mathbb{S}_{n}(a) \le M\}}{\card\{\mathbb{S}_{n}(b) \le M\}} > 0$.
-% \end{corollary}
+\begin{lemma}
+	Given $a, b\in\widehat{\mathbb{N}}_{\beta} - \mathbb{S}_{\infty}$, we have $\lim_{M\to\infty}\frac{\card\{\mathbb{S}_{1}(a) \le M\}}{\card\{\mathbb{S}_{1}(b) \le M\}} = 1$.
+\end{lemma}
 
-From Tao's result\cite{tao2022orbitscollatzmapattain}, when $(\alpha, \beta, \gamma) = (3, 2, 1)$, we have the logarithm density of $\mathbb{S}(1)$ is $1/2$. Suppose there's another number $b$ that $b \not\rightsquigarrow 1$, from \cref{prop:source-set-disjoint} we have $\mathbb{S}(b)\cap\mathbb{S}(1) = \varnothing$, that means the logarithm density of $\mathbb{S}(b)$ will be $0$. Since \cref{thm:infinite-layers} tell us $\mathbb{S}(b)$ can't be covered by finity layers. Thus, if there a homomorphism that keeps the logarithm measure, or keeps the logarithm measure by layer count, then we can prove that $b$ will not exists. That means no one will not fall into cycle can escape from $1$.
-In other words, if we can find a such homomorphic density and prove the density of $\mathbb{S}(1)$ is almost $1/2$, we then prove \cref{conj:source-value-of-1-cover-all-odd-numbers}, which derives to the classic Collatz conjecture.
+\begin{proof}[Proof of \cref{thm:all-source-value-set-are-same-order}]
+	TODO.
+\end{proof}
+
+From Tao's result\cite{tao2022orbitscollatzmapattain}, when $(\alpha, \beta, \gamma) = (3, 2, 1)$, we have the logarithm density of $\mathbb{S}(1)$ is $1/2$. Suppose there's another number $b$ that $b \not\rightsquigarrow 1$, from \cref{prop:source-set-disjoint} we have $\mathbb{S}(b)\cap\mathbb{S}(1) = \varnothing$, that means the logarithm density of $\mathbb{S}(b)$ will be $0$. Since \cref{thm:infinite-layers} tell us $\mathbb{S}(b)$ can't be covered by finity layers. Thus, we guess source values of non-primitive source are not such different that one 0 and one full. If this is true, we can prove that $b$ will not exists. That means no one will not fall into cycle can escape from $1$.
+In other words, if we can prove the density of any nonempty source value set is not zero, we then prove \cref{conj:source-value-of-1-cover-all-odd-numbers}, which derives to the classic Collatz conjecture.
 At the same time, we have to say, for general simple Collatz system instead of just $(3,2,1)$, there may not be a conclusion like the classic conjecture, but we can still classify their source value sets.
 
 % From \cref{thm:count-function-from-dirichlet-series} we have

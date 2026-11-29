@@ -1,6 +1,110 @@
-% !TEX root = main.tex
+% !TEX root = ABC.tex
+\documentclass[a4paper,12pt]{article}
+% \usepackage{arxiv}
+\usepackage{xeCJK}
+% \usepackage[left=0.5cm,right=0.5cm, top=1.0cm, bottom=1.5cm]{geometry}
+\usepackage[left=2.0cm,right=2.0cm, top=2.0cm, bottom=2.0cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,stackrel,nccmath,bm,mathtools}
+\usepackage{color,xcolor}
+\usepackage{fontspec}
+% \usepackage[lite,subscriptcorrection,slantedGreek]{mtpro2}
+\linespread{1.5}
+\usepackage{xurl,hyperref}
+\hypersetup{
+    final,                   % Include links even if document is in 'draft' mode.
+    hidelinks,               % Prevent boxes from being drawn around links in some viewers.
+    breaklinks=true,         % Allow line breaks in the middle of links
+    colorlinks=true,
+    linkcolor=black,         % TOC, links to labeled equations and environments
+    urlcolor=black!30!blue,  % URLS including links in references
+    anchorcolor=blue,        % I'm not sure what this does.
+    citecolor=black!30!blue, % In-line citations  
+}
+\usepackage[
+    noabbrev,               % E.g., "Figure" instead of "Fig."
+    capitalise,             % E.g., "Figure" instead of "figure"
+    nameinlink              % Make "Figure 1" linked instead of just "1".
+]{cleveref}
+\usepackage{cite}
+% \usepackage{thmbox}
+% \usepackage{nomencl}
+% \makenomenclature
+
+\usepackage{enumerate}
+
+\setmainfont{Times New Roman}
+\setCJKmainfont{SimSun}
+\setCJKmonofont{SimSun}
+\newtheoremstyle{sltheorem}
+                {}          % Space above
+                {}          % Space below
+                {\upshape}  % Body font
+                {}          % Indent amount
+                {\bfseries} % Head font
+                {:}         % Punctuation after head
+                { }         % Space after theorem head
+                {}          % Theorem head spec
+% Enable the new "sltheorem" theorem style.
+\theoremstyle{sltheorem}
+\allowdisplaybreaks[4]
+\makeatletter
+\def\@endtheorem{\endtrivlist}
+\makeatother
+\newtheorem{definition}{Definition}[section]
+\newtheorem{conjecture}{Conjecture}[section]
+\newtheorem{proposition}{Proposition}[definition]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[theorem]
+\newtheorem{corollary}{Corollary}[theorem]
+\newtheorem{remark}{Remark}
+\newtheorem{example}{Example}[section]
+\everymath{\displaystyle}
+
+\DeclareMathOperator{\fmod}{mod}
+\DeclareMathOperator{\val}{val}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\pow}{pow}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\raf}{raf}
+\DeclareMathOperator{\rel}{rel}
+\DeclareMathOperator{\ram}{ram}
+\DeclareMathOperator{\Log}{Log}
+\DeclareMathOperator*{\lcm}{lcm}
+\DeclareMathOperator{\rord}{rord}
+\DeclareMathOperator{\simp}{simp}
+\DeclareMathOperator*{\card}{card}
+\DeclareMathOperator{\chr}{chr}
+\DeclareMathOperator{\Chr}{Chr}
+\DeclareMathOperator{\cor}{cor}
+\DeclareMathOperator{\wchr}{\overline{\chr}}
+\DeclareMathOperator{\wcor}{\overline{\cor}}
+\DeclareMathOperator{\st}{st}
+\newcommand{\rmd}{\mathop{}\!\mathrm{d}}
+\newcommand{\rme}{\mathrm{e}}
+\newcommand{\rmi}{\mathrm{i}}
+\DeclareMathOperator{\diag}{diag}
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% \title{{On Dynamical Systems With $a_{k+1}\cdot\beta^{\Delta_{k+1}} = \alpha\cdot a_{k} + \gamma$ as Recursive Rule}}
+\title{On the General Collatz Sequence: $\alpha \cdot a + \gamma$ reduced by $\beta$}
+\author{Yaokai Liu
+\href{mailto:yaokai.liu@foxmail.com}{{\texttt{yaokai.liu@foxmail.com}}}}
+\begin{document}
+% \maketitle
+% \begin{abstract}
+% \end{abstract}
+% \newpage
+% \tableofcontents
+% \newpage
+% \input{nomenclature}
+% \printnomenclature[10em]
+\newpage
 \section{ABC Conjecture}\label{sec:abc-conjecture}
-Given $f(x) = k\prod_{i=0}^{m}(x - r_i)^{n_i}$. We have $f' = k\sum_{i=1}^{m}\frac{n_i f}{x - r_i}$.
+Given $f(x) = k\prod_{i=1}^{m}(x - r_i)^{n_i}$. We have $f' = k\sum_{i=1}^{m}\frac{n_i f}{x - r_i}$.
 Define $\rad f = \prod_{i=1}^{m}(x - r_i)$. Since we have
 \[ \frac{f'}{f} = \sum_{i=1}^{m}\frac{n_i}{x - r_i} = \frac{1}{\rad f}\sum_{i=1}^{m}\frac{n_i\rad f}{x - r_i} \]
 Denote $\rad' f = \sum_{i=1}^{m}\frac{n_i\rad f}{x - r_i}$. Then we have
@@ -127,3 +231,5 @@ Equivalents to the ABC conjecture, from our definition, we have
 	$\forall \varepsilon > 0$, $\exists K_{\varepsilon} > 0$, such that $\forall a, b, c\in\mathbb{N}_{\ge 1}$ that $\gcd(a, b, c) = 1$ and $a + b = c$, there is
 	\[ \frac{\mathcal{K}(a, b)}{\mathcal{M}(a, b)} = \frac{c}{\rad(abc)} \le K_{\varepsilon}\cdot \rad(abc)^{\varepsilon}. \]
 \end{conjecture}
+
+\end{document}

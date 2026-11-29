@@ -6,7 +6,7 @@
 \usepackage{amsmath,amssymb,amsthm,stackrel,nccmath,bm,mathtools}
 \usepackage{color,xcolor}
 \usepackage{fontspec}
-\usepackage[lite,subscriptcorrection,slantedGreek]{mtpro2}
+% \usepackage[lite,subscriptcorrection,slantedGreek]{mtpro2}
 \linespread{1.5}
 \usepackage{xurl,hyperref}
 \hypersetup{
@@ -107,7 +107,7 @@ This formalization reveals intrinsic connections between generalized Collatz sys
 % \newpage
 \input{nomenclature}
 \printnomenclature[10em]
-% \newpage
+\newpage
 \input{SECTION-introduction-and-collatz-sequence}
 \input{SECTION-the-basic-formula-of-collatz-sequence}
 \input{SECTION-extend-the-basic-formula}
@@ -119,9 +119,9 @@ This formalization reveals intrinsic connections between generalized Collatz sys
 \input{SECTION-a-dynamical-view-on-factorization-of-numbers}
 
 \appendix
-% \include{SECTION-misc-notations}
-\include{SECTION-number-theory-tools}
-\include{SECTION-a-kind-of-derivation-on-groupoid}
+\input{SECTION-misc-notations}
+\input{SECTION-number-theory-tools}
+\input{SECTION-a-kind-of-derivation-on-groupoid}
 
 \newpage
 \bibliography{Collatz}

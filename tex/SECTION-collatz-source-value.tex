@@ -119,7 +119,7 @@ $\frac{\gamma}{\alpha}\cdot\mathfrak{v}_{k} = \frac{f_{n}(\bm{v}+s\bm{e}_{k}) - 
     Here the basic adjust function is defined as
     \[ \Phi(\alpha, \beta, \gamma; k) = \alpha^{k}\cdot \widetilde{\rord_{\alpha}\beta}\cdot\Psi(\alpha,\beta,\gamma). \]
     The tilde radical order item is $\widetilde{\rord_{\alpha}\beta} = \rord_{\alpha}\beta$ if $\alpha^{k} \nmid \gamma$ else $1$.
-    The auxiliary function $\Psi_{\alpha}(\beta)$ is defined as
+    The auxiliary function $\Psi(\alpha,\beta,\gamma)$ is defined as
     \[ \Psi(\alpha,\beta,\gamma) = \prod_{p\in\mathbb{P}}^{p \mid \alpha}\frac{1}{\pow(p\mid\gamma\cdot2^{\delta})\cdot\pow(p\mid\beta^{\ord_{p}\beta} - 1)},
     \]
     and $\delta = \val_2(\beta + 1) - 1$ if $2 \mid \alpha$ else $0$ .
@@ -210,7 +210,7 @@ From \cref{cor:single-vary-rule} and \cref{cor:alpha-k-mid-adjustment}, we can o
 \begin{definition}\label{def:basic-fill-part-of-adjustment}
 we denote $\nabla_{k} = \frac{\beta^{\Phi_k} - 1}{\alpha^{k}}$ called the basic fill part of adjustment.
 \end{definition}
-Similar with Collatz complements, here we don't consider put $\gamma$ into $\nabla_{k}$. Actually, when $k = 1$, it's a kind of broad Fermat quotient, hence, in some sense, we can named them Collatz quotients, too.
+Similar with Collatz complements, here we don't consider put $\gamma$ into $\nabla_{k}$. Actually, when $k = 1$, it's a kind of broad Fermat quotient(since we don't need $\alpha$ is a prime), hence, in some sense, we can named them Collatz quotients, too.
 \begin{definition}
 If $\alpha\in\mathbb{P}_{\ge 2}$, $\alpha\nmid\gamma$ and $\alpha\nmid \nabla_{1}$, then we say the Collatz system is simple or primitive.
 \end{definition}
