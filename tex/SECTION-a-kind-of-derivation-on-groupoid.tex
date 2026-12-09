@@ -40,10 +40,10 @@ Otherwise, we say $\mathcal{A} \ne 0$. And unless otherwise specified, all homom
 \end{example}
 \begin{definition}[($\mathcal{A}$, $\mathcal{B}$)-derivation]\label{def:quasi-derivation-on-groupoid}
     Given $\mathcal{A}, \mathcal{B}\in\mathrm{Cauchy}(G,R)$.
-    Functions $\mathfrak{F}, \mathfrak{B}: G \to R$ such that 1. $\mathfrak{F}(0) = 0, \mathfrak{B}(0) = 0$;  2. $\forall a, b \in G$, if $a + b \in G$, we have
-    \[ \mathfrak{F}(a+b) = \mathcal{A}(a)\cdot\mathfrak{F}(b) + \mathfrak{F}(a)\cdot\mathcal{B}(b) \]
+    Functions $\mathscr{F}, \mathscr{B}: G \to R$ such that 1. $\mathscr{F}(0) = 0, \mathscr{B}(0) = 0$;  2. $\forall a, b \in G$, if $a + b \in G$, we have
+    \[ \mathscr{F}(a+b) = \mathcal{A}(a)\cdot\mathscr{F}(b) + \mathscr{F}(a)\cdot\mathcal{B}(b) \]
     called the forward ($\mathcal{A}$, $\mathcal{B}$)-derivation; and
-    \[ \mathfrak{B}(a+b) = \mathcal{A}(b)\cdot\mathfrak{B}(a) + \mathfrak{B}(b)\cdot\mathcal{B}(a) \]
+    \[ \mathscr{B}(a+b) = \mathcal{A}(b)\cdot\mathscr{B}(a) + \mathscr{B}(b)\cdot\mathcal{B}(a) \]
     called the backward ($\mathcal{A}$, $\mathcal{B}$)-derivation.
 \end{definition}
 Actually, ($\mathcal{A}$, $\mathcal{B}$)-derivation is the extension of the $(\sigma, \tau)$-derivation on groupoid.
@@ -51,22 +51,22 @@ Actually, ($\mathcal{A}$, $\mathcal{B}$)-derivation is the extension of the $(\s
 Denote $\partial_{R}(\mathcal{A}, \mathcal{B})$ as the set of all right ($\mathcal{A}$, $\mathcal{B}$)-derivations and $\partial_{L}(\mathcal{A}, \mathcal{B})$ as the set of all left ($\mathcal{A}$, $\mathcal{B}$)-derivations.
 If the left or right is not matter, i.e. $R$ is commutative, we just denote them $\partial_{*}(\mathcal{A}, \mathcal{B})$.
 Our discussion of ($\mathcal{A}$, $\mathcal{B}$)-derivations will base on $R$ is commutative.
-Given $\mathfrak{U} \in \partial_{*}(\mathcal{A}, \mathcal{B})$, we have
+Given $\mathscr{D} \in \partial_{*}(\mathcal{A}, \mathcal{B})$, we have
 \begin{proposition}
-    $\mathcal{A}(a)\cdot\mathfrak{U}(-a) + \mathfrak{U}(a)\cdot\mathcal{B}(-a) = 0$.
+    $\mathcal{A}(a)\cdot\mathscr{D}(-a) + \mathscr{D}(a)\cdot\mathcal{B}(-a) = 0$.
 \end{proposition}
 \begin{proposition}
     $\partial_{*}(\mathcal{A}, \mathcal{B})$ is a $R$-module by
-    \[ (s\mathfrak{U} + t\mathfrak{V})(a) = s\mathfrak{U}(a) + t\mathfrak{V}(a). \]
+    \[ (s\mathscr{D} + t\mathscr{E})(a) = s\mathscr{D}(a) + t\mathscr{E}(a). \]
 \end{proposition}
-Also, we denote $\mathfrak{U} = 0$ if it is a zero ($\mathcal{A}$, $\mathcal{B}$)-derivation.
+Also, we denote $\mathscr{D} = 0$ if it is a zero ($\mathcal{A}$, $\mathcal{B}$)-derivation.
 And unless otherwise specified, all derivations hereafter are supposed non-zero.
 However, we need another restriction of ($\mathcal{A}$, $\mathcal{B}$)-derivations to describe our problem.
 
 We say $p \in G$ is inseparable, if $\forall a, b \in G-\{p, 0\}$, $p$ cannot be represented by $a + b$.
 And we denote $\mathbb{P}(G) = \{ p \in G \mid p \text{ is inseparable}\}$. With this we have
 \begin{definition}[kernel of ($\mathcal{A}$, $\mathcal{B}$)-derivation]
-    Suppose $p \in \mathbb{P}(G)$. We say $\mathfrak{U}(p)$ is a kernel on $p$ of $\mathfrak{U}$.
+    Suppose $p \in \mathbb{P}(G)$. We say $\mathscr{D}(p)$ is a kernel on $p$ of $\mathscr{D}$.
 \end{definition}
 \begin{definition}
     We say a set $\mathbb{T}(a)\subset G$ is a partition of $a$, if $\forall c \in \mathbb{T}(a)$, $\exists b, d \in G$, such that $a = b + c + d$ and $\sum_{c\in \mathbb{T}(a)}c = a$, here the summation by order.  We call $c$ is a part of $a$, and denote $c\subset a$, denote $a\backslash c = b$ and $c/a = d$. If $\forall c \in \mathbb{T}(a)$, there is $c\in\mathbb{P}(G)$, then we also denote the partition as $\mathbb{P}(a)$. If $\card \mathbb{T}(a) <\infty$, then we call $\mathbb{T}(a)$ is a finity partition.\newline
@@ -80,37 +80,37 @@ And we denote $\mathbb{P}(G) = \{ p \in G \mid p \text{ is inseparable}\}$. With
     $\forall p \subset c$, there is $a \backslash p = b + (c\backslash p)$ and $p / a = p / c$.
 \end{proposition}
 \begin{theorem}\label{thm:integral-theorem-of-derivations}
-    $\forall a \in G$ and $\forall \mathfrak{U} \in \partial_{*}(\mathcal{A}, \mathcal{B})$ of $G$, $\forall \mathbb{T}(a)$ that $\card \mathbb{T}(a) <\infty$, we have
+    $\forall a \in G$ and $\forall \mathscr{D} \in \partial_{*}(\mathcal{A}, \mathcal{B})$ of $G$, $\forall \mathbb{T}(a)$ that $\card \mathbb{T}(a) <\infty$, we have
     \begin{align}\label{equ:integral-formula-of-derivations}
-        \mathfrak{U}(a) = \sum_{p \in \mathbb{T}(a)}\mathcal{A}(a\backslash p)\cdot\mathfrak{U}(p)\cdot\mathcal{B}(p/a).
+        \mathscr{D}(a) = \sum_{p \in \mathbb{T}(a)}\mathcal{A}(a\backslash p)\cdot\mathscr{D}(p)\cdot\mathcal{B}(p/a).
     \end{align}
 \end{theorem}
 \begin{proof}
     Use induction. \newline
-    If $\mathbb{T}(a) = \{a\}$ then $c \in \mathbb{T}(a)$ means $c = a$ and thus $\mathcal{A}(a\backslash c) = \mathcal{A}(0) = 1$ and $\mathcal{B}(c/a) = \mathcal{B}(0) = 1$. With this we have $\mathfrak{U}(a) = \sum_{c \in \mathbb{T}(a)}\mathcal{A}(a\backslash c)\cdot\mathfrak{U}(c)\cdot\mathcal{B}(c/a)$. \newline
+    If $\mathbb{T}(a) = \{a\}$ then $c \in \mathbb{T}(a)$ means $c = a$ and thus $\mathcal{A}(a\backslash c) = \mathcal{A}(0) = 1$ and $\mathcal{B}(c/a) = \mathcal{B}(0) = 1$. With this we have $\mathscr{D}(a) = \sum_{c \in \mathbb{T}(a)}\mathcal{A}(a\backslash c)\cdot\mathscr{D}(c)\cdot\mathcal{B}(c/a)$. \newline
     If $a = b + c$, that \cref{equ:integral-formula-of-derivations} holds for $b$ and $c$, then we have
     \begin{align*}
-        \mathfrak{U}(a) &= \mathcal{A}(b)\cdot\mathfrak{U}(c) + \mathfrak{U}(b)\cdot\mathcal{B}(c) \\
-                        &= \mathcal{A}(b)\cdot\sum_{p \in \mathbb{T}(c)}\mathcal{A}(c\backslash p)\cdot\mathfrak{U}(p)\cdot\mathcal{B}(p/c) + \sum_{p \in \mathbb{T}(b)}\mathcal{A}(b\backslash p)\cdot\mathfrak{U}(p)\cdot\mathcal{B}(p/b) \cdot\mathcal{B}(c) \\
-                        &= \sum_{p \in \mathbb{T}(c)}\mathcal{A}((b + c)\backslash p)\cdot\mathfrak{U}(p)\cdot\mathcal{B}(p/c) + \sum_{p \in \mathbb{T}(b)}\mathcal{A}(b\backslash p)\cdot\mathfrak{U}(p)\cdot\mathcal{B}(p/(b+c)) \\
-                        &= \sum_{p \in \mathbb{T}(c)}\mathcal{A}(a\backslash p)\cdot\mathfrak{U}(p)\cdot\mathcal{B}(p/a) + \sum_{p \in \mathbb{T}(b)}\mathcal{A}(a\backslash p)\cdot\mathfrak{U}(p)\cdot\mathcal{B}(p/a) \\
-                        &= \sum_{p \in \mathbb{T}(a)}\mathcal{A}(a\backslash p)\cdot\mathfrak{U}(p)\cdot\mathcal{B}(p/a).
+        \mathscr{D}(a) &= \mathcal{A}(b)\cdot\mathscr{D}(c) + \mathscr{D}(b)\cdot\mathcal{B}(c) \\
+                        &= \mathcal{A}(b)\cdot\sum_{p \in \mathbb{T}(c)}\mathcal{A}(c\backslash p)\cdot\mathscr{D}(p)\cdot\mathcal{B}(p/c) + \sum_{p \in \mathbb{T}(b)}\mathcal{A}(b\backslash p)\cdot\mathscr{D}(p)\cdot\mathcal{B}(p/b) \cdot\mathcal{B}(c) \\
+                        &= \sum_{p \in \mathbb{T}(c)}\mathcal{A}((b + c)\backslash p)\cdot\mathscr{D}(p)\cdot\mathcal{B}(p/c) + \sum_{p \in \mathbb{T}(b)}\mathcal{A}(b\backslash p)\cdot\mathscr{D}(p)\cdot\mathcal{B}(p/(b+c)) \\
+                        &= \sum_{p \in \mathbb{T}(c)}\mathcal{A}(a\backslash p)\cdot\mathscr{D}(p)\cdot\mathcal{B}(p/a) + \sum_{p \in \mathbb{T}(b)}\mathcal{A}(a\backslash p)\cdot\mathscr{D}(p)\cdot\mathcal{B}(p/a) \\
+                        &= \sum_{p \in \mathbb{T}(a)}\mathcal{A}(a\backslash p)\cdot\mathscr{D}(p)\cdot\mathcal{B}(p/a).
     \end{align*}
 \end{proof}
 \begin{remark}
-    In fact, for non-commutative rings, \cref{thm:integral-theorem-of-derivations} also holds for forward or backward derivations. For backward, it's $\mathfrak{U}(a) = \sum_{p \in \mathbb{T}(a)}\mathcal{A}(p/a)\cdot\mathfrak{U}(p)\cdot\mathcal{B}(a\backslash p)$.
+    In fact, for non-commutative rings, \cref{thm:integral-theorem-of-derivations} also holds for forward or backward derivations. For backward, it's $\mathscr{D}(a) = \sum_{p \in \mathbb{T}(a)}\mathcal{A}(p/a)\cdot\mathscr{D}(p)\cdot\mathcal{B}(a\backslash p)$.
 \end{remark}
 \begin{remark}
     For these infinite partitions, provided that addition and summation operations are well-defined, \cref{thm:integral-theorem-of-derivations} likewise holds.
 \end{remark}
 \begin{corollary}
-    If $\mathfrak{U} \in \partial(\mathcal{A}, \mathcal{B})$ that $\mathfrak{U}(p) = \gamma$, then
-    \[ \mathfrak{U}(c) = \gamma \cdot\sum_{p \in \mathbb{P}(a)}\mathcal{A}(a\backslash p)\cdot\mathcal{B}(p/a). \]
+    If $\mathscr{D} \in \partial(\mathcal{A}, \mathcal{B})$ that $\mathscr{D}(p) = \gamma$, then
+    \[ \mathscr{D}(c) = \gamma \cdot\sum_{p \in \mathbb{P}(a)}\mathcal{A}(a\backslash p)\cdot\mathcal{B}(p/a). \]
 \end{corollary}
 \begin{theorem}\label{thm:homologic-theorem-of-derivations}
-    For derivation in \cref{thm:integral-theorem-of-derivations}, if there are two non-zero morphisms $s, t: G \to R$ such that $\mathfrak{U}(p_i) = \mathcal{A}(p)s(p) - t(p)\mathcal{B}(p)$, and $t(p_{i+1}) = s(p_{i})$, then we have
+    For derivation in \cref{thm:integral-theorem-of-derivations}, if there are two non-zero morphisms $t: G \to R$ such that $\mathscr{D}(p_i) = \mathcal{A}(p_{i})t_{i+1} - t_{i}\mathcal{B}(p)$, then we have
     \begin{align}\label{equ:homologic-formula-of-derivations}
-        \mathfrak{U}(a) = \mathcal{A}(a)s(p_n) - t(p_0)\mathcal{B}(a).
+        \mathscr{D}(a) = \mathcal{A}(a)t_{n+1} - t_{0}\mathcal{B}(a).
     \end{align}
 \end{theorem}
 \begin{proof}
@@ -135,35 +135,42 @@ And we denote $\mathbb{P}(G) = \{ p \in G \mid p \text{ is inseparable}\}$. With
 \begin{example}\label{exa:continous-situation-with-kernel-independent}
     Also using the groupoid and functions. Define
     \[ \mathfrak{V}[a, b] = \int_{a}^{b}\mathcal{F}[a, x]\mathcal{G}[x,b]\rmd x. \]
-    Then $\mathfrak{V} \in \partial(\mathcal{F}, \mathcal{G})$. We consider $f(x) = \mathcal{F}[x, x + \rmd x]$ and $g(x) = \mathcal{G}[x, x + \rmd x]$. (In other words, we do not distinguish between a differential and a derivative function.) When there is $s(x) \not\equiv 0, t(x) \not\equiv 0$ such that $f(x)s(x) - t(x)g(x) = \rmd x$ and $t(x + \rmd x) = s(x)$, we also have
-    \[ \mathfrak{V}[a, b] = \mathcal{F}[a, b]\cdot s(b) - t(a)\cdot\mathcal{G}[a, b]. \]
-    However, this is just as difficult as solving the original integral.
+    Then $\mathfrak{V} \in \partial(\mathcal{F}, \mathcal{G})$. We consider $f(x) = \mathcal{F}[x, x + \rmd x]$ and $g(x) = \mathcal{G}[x, x + \rmd x]$. If there is another function $t(x) = \mathcal{T}[x, x + \rmd x]  \not\equiv 0$ such that $f(x)t(x + \rmd x) - t(x)g(x) = \rmd x$, accoding to \cref{thm:homologic-theorem-of-derivations}, we also have
+    \[ \mathfrak{V}[a, b] = \mathcal{F}[a, b]\cdot s(b) - t(a)\cdot\mathcal{G}[a, b], \]
+    which is also a difference of powers with different coefficients. However, in practice, with different step length $\rmd x$, the $s(x)$ and $t(x)$ are variable. Actually, to analytically resolve the $t(x)$ is as hard as to resolve the integral. But it may have a better behaivor in numeric methods.
 \end{example}
-\begin{definition}[varied derivation and varities of derivation]\label{def:varied-derivation-and-varities-of-derivation}
-Define
-\begin{align*}
-    \mathcal{C}\mathfrak{U} &= \sum_{c \in \mathbb{T}(a)}(\mathcal{C}\cdot\mathcal{A})(a \backslash c)\cdot\mathfrak{U}(c)\cdot\mathcal{B}(c/a),\\
-    \mathfrak{U}\mathcal{C} &= \sum_{c \in \mathbb{T}(a)}\mathcal{A}(a \backslash c)\cdot\mathfrak{U}(c)\cdot(\mathcal{B}\cdot\mathcal{C})(c/a)
-\end{align*}
-are the $\sigma$-varied derivation and $\tau$-varied derivation. Define
-\begin{align*}
-    \delta_{\sigma}\mathfrak{U} &= \mathcal{C}\mathfrak{U} - \mathcal{C}(a)\cdot\mathfrak{U},\\
-    \delta_{\tau}\mathfrak{U} &= \mathfrak{U}\mathcal{C} - \mathfrak{U}\cdot \mathcal{C}(a).
-\end{align*}
-are the $\sigma$-variation of the derivation and $\tau$-variation of the derivation.
+
+\begin{definition}
+    With \cref{thm:integral-theorem-of-derivations}, we introduce a notation. Define
+    \[ \int_{\mathbb{T}(a)}\mathscr{D}\langle\mathcal{A}, \mathcal{B}\rangle = \sum_{p \in \mathbb{T}(a)}\mathcal{A}(a\backslash p)\cdot\mathscr{D}(p)\cdot\mathcal{B}(p/a), \]
+    which is exactly $\mathscr{D}(a)$ but it is more specified on the partition of the path.
 \end{definition}
-\begin{proposition}
-    \begin{align*}
-    \delta_{\sigma}\mathfrak{U} &= \sum_{c \in \mathbb{T}(a)}\left[1 - \mathcal{C}(c + c/a)\right]\cdot(\mathcal{C}\cdot\mathcal{A})(a \backslash c)\cdot\mathfrak{U}(c)\cdot\mathcal{B}(c/a),\\
-    \delta_{\tau}\mathfrak{U} &= \sum_{c \in \mathbb{T}(a)}\mathcal{A}(a \backslash c)\cdot\mathfrak{U}(c)\cdot(\mathcal{B}\cdot\mathcal{C})(c/a)\cdot\left[1 - \mathcal{C}(a \backslash c + c)\right].
-\end{align*}
-\end{proposition}
-\begin{proposition}
-    Since $\mathcal{A}, \mathcal{B}$ and $\mathcal{C}$ are non-zero, and $\mathfrak{U}\ne 0$, we have $\delta_{\sigma}\mathfrak{U} \ne 0$, $\delta_{\tau}\mathfrak{U} \ne 0$. 
-\end{proposition}
+
+% \begin{definition}[varied derivation and varities of derivation]\label{def:varied-derivation-and-varities-of-derivation}
+% Define
+% \begin{align*}
+%     \mathcal{C}\mathscr{D} &= \sum_{c \in \mathbb{T}(a)}(\mathcal{C}\cdot\mathcal{A})(a \backslash c)\cdot\mathscr{D}(c)\cdot\mathcal{B}(c/a),\\
+%     \mathscr{D}\mathcal{C} &= \sum_{c \in \mathbb{T}(a)}\mathcal{A}(a \backslash c)\cdot\mathscr{D}(c)\cdot(\mathcal{B}\cdot\mathcal{C})(c/a)
+% \end{align*}
+% are the $\sigma$-varied derivation and $\tau$-varied derivation. Define
+% \begin{align*}
+%     \delta_{\sigma}\mathscr{D} &= \mathcal{C}\mathscr{D} - \mathcal{C}(a)\cdot\mathscr{D},\\
+%     \delta_{\tau}\mathscr{D} &= \mathscr{D}\mathcal{C} - \mathscr{D}\cdot \mathcal{C}(a).
+% \end{align*}
+% are the $\sigma$-variation of the derivation and $\tau$-variation of the derivation.
+% \end{definition}
+% \begin{proposition}
+%     \begin{align*}
+%     \delta_{\sigma}\mathscr{D} &= \sum_{c \in \mathbb{T}(a)}\left[1 - \mathcal{C}(c + c/a)\right]\cdot(\mathcal{C}\cdot\mathcal{A})(a \backslash c)\cdot\mathscr{D}(c)\cdot\mathcal{B}(c/a),\\
+%     \delta_{\tau}\mathscr{D} &= \sum_{c \in \mathbb{T}(a)}\mathcal{A}(a \backslash c)\cdot\mathscr{D}(c)\cdot(\mathcal{B}\cdot\mathcal{C})(c/a)\cdot\left[1 - \mathcal{C}(a \backslash c + c)\right].
+% \end{align*}
+% \end{proposition}
+% \begin{proposition}
+%     Since $\mathcal{A}, \mathcal{B}$ and $\mathcal{C}$ are non-zero, and $\mathscr{D}\ne 0$, we have $\delta_{\sigma}\mathscr{D} \ne 0$, $\delta_{\tau}\mathscr{D} \ne 0$. 
+% \end{proposition}
 
 % In \cref{sec:collatz-source-value} and \cref{sec:distribution-of-source-value-set}, we deduce that the Collatz source values are hierarchical, and that there is an isomorphism between the source value sets of two numbers within the same hierarchical layer. Not only with that, 
-% $\partial(\mathcal{A}, \mathcal{B})$ also separates $\mathfrak{U}(G)$ into distinct layers.
+% $\partial(\mathcal{A}, \mathcal{B})$ also separates $\mathscr{D}(G)$ into distinct layers.
 
 \begin{definition}[periodic mapping]
 Given partition $\mathbb{P}(a) = \{a_i\}_{i\in I}$. We also denote $a_{k}^{j} = \sum_{j < i}^{i \le k}a_i$.
@@ -193,71 +200,71 @@ If $\exists t\in I$ such that $\forall a_i\in \mathbb{P}(a)$, there is $F(a_{i+t
     \end{align*}
 \end{proof}
 \begin{proposition}\label{prop:cycles-derive-cycle}
-    Given $a\in G$. If $\mathcal{A}, \mathcal{B} \in \mathrm{O}_{t}(\mathbb{P}(a), R)$, then $\forall \mathfrak{U} \in \partial_{t}(\mathbb{P}(a), R)$, we always have $\mathfrak{U}(a_{i+t}^{j+t}) = \mathfrak{U}(a_{i}^{j})$.
+    Given $a\in G$. If $\mathcal{A}, \mathcal{B} \in \mathrm{O}_{t}(\mathbb{P}(a), R)$, then $\forall \mathscr{D} \in \partial_{t}(\mathbb{P}(a), R)$, we always have $\mathscr{D}(a_{i+t}^{j+t}) = \mathscr{D}(a_{i}^{j})$.
 \end{proposition}
 \begin{proof}
     \begin{align*}
-        \mathfrak{U}(a_{i+t}^{j+t}) &= \sum_{j+t< k \le i+t}\mathcal{A}(a_{k}^{j+t})\cdot\mathfrak{U}(a_{k})\cdot\mathcal{B}(a_{i+t}^{k}) \\
-        &= \sum_{j+t< k \le i+t}\mathcal{A}(a_{k-t}^{j})\cdot\mathfrak{U}(a_{k-t})\cdot\mathcal{B}(a_{i}^{k-t}) \\
-        &= \sum_{j< k \le i}\mathcal{A}(a_{k}^{j})\cdot\mathfrak{U}(a_{k})\cdot\mathcal{B}(a_{i}^{k}) \\
-        &= \mathfrak{U}(a_{i}^{j}).
+        \mathscr{D}(a_{i+t}^{j+t}) &= \sum_{j+t< k \le i+t}\mathcal{A}(a_{k}^{j+t})\cdot\mathscr{D}(a_{k})\cdot\mathcal{B}(a_{i+t}^{k}) \\
+        &= \sum_{j+t< k \le i+t}\mathcal{A}(a_{k-t}^{j})\cdot\mathscr{D}(a_{k-t})\cdot\mathcal{B}(a_{i}^{k-t}) \\
+        &= \sum_{j< k \le i}\mathcal{A}(a_{k}^{j})\cdot\mathscr{D}(a_{k})\cdot\mathcal{B}(a_{i}^{k}) \\
+        &= \mathscr{D}(a_{i}^{j}).
     \end{align*}
 \end{proof}
 \begin{theorem}\label{thm:derivation-periodic-rule}
-    Suppose $R$ is an integral domain. Suppose $\mathcal{A}, \mathcal{B} \in \mathrm{O}_{t}(\mathbb{P}(a), R)$ and $\mathfrak{U}\in\partial_{t}(\mathbb{P}(a), R)$. Finally suppose $\mathcal{A}(a_{i+t}^{i}) \ne \mathcal{B}(a_{i+t}^{i})$. Given $\{r_{i}\}\subset R$, we have
-    \[ r_i\cdot \left[\mathcal{A}(a_{i+t}^{i}) - \mathcal{B}(a_{i+t}^{i})\right] = \mathfrak{U}(a_{i+t}^{i}) \]
+    Suppose $R$ is an integral domain. Suppose $\mathcal{A}, \mathcal{B} \in \mathrm{O}_{t}(\mathbb{P}(a), R)$ and $\mathscr{D}\in\partial_{t}(\mathbb{P}(a), R)$. Finally suppose $\mathcal{A}(a_{i+t}^{i}) \ne \mathcal{B}(a_{i+t}^{i})$. Given $\{r_{i}\}\subset R$, we have
+    \[ r_i\cdot \left[\mathcal{A}(a_{i+t}^{i}) - \mathcal{B}(a_{i+t}^{i})\right] = \mathscr{D}(a_{i+t}^{i}) \]
     holds for all $i\ge 0$ equivalents to $r_t =r_0$ and $\forall i < t$, there is
-    \[ \mathcal{A}(a_{i+1}^{i})\cdot r_{i+1} - r_i\cdot\mathcal{B}(a_{i+1}^{i}) = \mathfrak{U}(a_{i+1}^{i}). \]
+    \[ \mathcal{A}(a_{i+1}^{i})\cdot r_{i+1} - r_i\cdot\mathcal{B}(a_{i+1}^{i}) = \mathscr{D}(a_{i+1}^{i}). \]
 \end{theorem}
 \begin{proof}
-    $\Longleftarrow$: similar with \cref{theorem:inductive-formula}. \newline
-    $\Longrightarrow$: At first, consider $\mathfrak{U}(a_{i+t+1}^{i})$. Split it at $i+1$, we have
+    $\Longleftarrow$: Trivial from \cref{thm:homologic-theorem-of-derivations}. \newline
+    $\Longrightarrow$: At first, consider $\mathscr{D}(a_{i+t+1}^{i})$. Split it at $i+1$, we have
     \begin{align*}
-        \mathfrak{U}(a_{i+t+1}^{i}) &= \mathcal{A}(a_{i+1}^{i})\mathfrak{U}(a_{i+t+1}^{i+1}) + \mathfrak{U}(a_{i+1}^{i})\mathcal{B}(a_{i+t+1}^{i+1}) \\
-        &= \mathcal{A}(a_{i+1}^{i})\mathfrak{U}(a_{i+t+1}^{i+1}) + \mathfrak{U}(a_{i+1}^{i})\mathcal{B}(a_{i+t}^{i}).
+        \mathscr{D}(a_{i+t+1}^{i}) &= \mathcal{A}(a_{i+1}^{i})\mathscr{D}(a_{i+t+1}^{i+1}) + \mathscr{D}(a_{i+1}^{i})\mathcal{B}(a_{i+t+1}^{i+1}) \\
+        &= \mathcal{A}(a_{i+1}^{i})\mathscr{D}(a_{i+t+1}^{i+1}) + \mathscr{D}(a_{i+1}^{i})\mathcal{B}(a_{i+t}^{i}).
     \end{align*}
     And then split it at $i+t$, we have
     \begin{align*}
-        \mathfrak{U}(a_{i+t+1}^{i}) &= \mathcal{A}(a_{i+t}^{i})\mathfrak{U}(a_{i+t+1}^{i+t}) + \mathfrak{U}(a_{i+t}^{i})\mathcal{B}(a_{i+t+1}^{i+t}) \\
-        &= \mathcal{A}(a_{i+t}^{i})\mathfrak{U}(a_{i+1}^{i}) + \mathfrak{U}(a_{i+t}^{i})\mathcal{B}(a_{i+1}^{i}).
+        \mathscr{D}(a_{i+t+1}^{i}) &= \mathcal{A}(a_{i+t}^{i})\mathscr{D}(a_{i+t+1}^{i+t}) + \mathscr{D}(a_{i+t}^{i})\mathcal{B}(a_{i+t+1}^{i+t}) \\
+        &= \mathcal{A}(a_{i+t}^{i})\mathscr{D}(a_{i+1}^{i}) + \mathscr{D}(a_{i+t}^{i})\mathcal{B}(a_{i+1}^{i}).
     \end{align*}
     Compare the two equations, we have
-    \[ \mathfrak{U}(a_{i+1}^{i})\cdot\left[\mathcal{A}(a_{i+t}^{i}) - \mathcal{B}(a_{i+t}^{i})\right] = \mathcal{A}(a_{i+1}^{i})\mathfrak{U}(a_{i+t+1}^{i+1}) - \mathfrak{U}(a_{i+t}^{i})\mathcal{B}(a_{i+1}^{i}). \]
+    \[ \mathscr{D}(a_{i+1}^{i})\cdot\left[\mathcal{A}(a_{i+t}^{i}) - \mathcal{B}(a_{i+t}^{i})\right] = \mathcal{A}(a_{i+1}^{i})\mathscr{D}(a_{i+t+1}^{i+1}) - \mathscr{D}(a_{i+t}^{i})\mathcal{B}(a_{i+1}^{i}). \]
     From the assumption, we have
     \begin{align*}
-        \mathfrak{U}(a_{i+t+1}^{i+1}) &= r_{i+1}\cdot \left[\mathcal{A}(a_{i+1+t}^{i+1}) - \mathcal{B}(a_{i+1+t}^{i+1})\right], \\
-        \mathfrak{U}(a_{i+t}^{i}) &= r_i\cdot \left[\mathcal{A}(a_{i+t}^{i}) - \mathcal{B}(a_{i+t}^{i})\right].
+        \mathscr{D}(a_{i+t+1}^{i+1}) &= r_{i+1}\cdot \left[\mathcal{A}(a_{i+1+t}^{i+1}) - \mathcal{B}(a_{i+1+t}^{i+1})\right], \\
+        \mathscr{D}(a_{i+t}^{i}) &= r_i\cdot \left[\mathcal{A}(a_{i+t}^{i}) - \mathcal{B}(a_{i+t}^{i})\right].
     \end{align*}
     Thus
     \begin{align*}
-        &\mathfrak{U}(a_{i+1}^{i})\cdot\left[\mathcal{A}(a_{i+t}^{i}) - \mathcal{B}(a_{i+t}^{i})\right] \\
+        &\mathscr{D}(a_{i+1}^{i})\cdot\left[\mathcal{A}(a_{i+t}^{i}) - \mathcal{B}(a_{i+t}^{i})\right] \\
         =&\mathcal{A}(a_{i+1}^{i})\cdot r_{i+1}\cdot \left[\mathcal{A}(a_{i+1+t}^{i+1}) - \mathcal{B}(a_{i+1+t}^{i+1})\right] \\
         &\quad\quad\quad\quad- r_i\cdot \left[\mathcal{A}(a_{i+t}^{i}) - \mathcal{B}(a_{i+t}^{i})\right]\cdot\mathcal{B}(a_{i+1}^{i})\\
         % =&\mathcal{A}(a_{i+1}^{i})\cdot r_{i+1}\cdot \left[\mathcal{A}(a_{i+t}^{i}) - \mathcal{B}(a_{i+t}^{i})\right] - r_i\cdot \left[\mathcal{A}(a_{i+t}^{i}) - \mathcal{B}(a_{i+t}^{i})\right]\cdot\mathcal{B}(a_{i+1}^{i})\\
         =&\left[\mathcal{A}(a_{i+1}^{i})\cdot r_{i+1} - r_i\cdot\mathcal{B}(a_{i+1}^{i})\right]\cdot\left[\mathcal{A}(a_{i+t}^{i}) - \mathcal{B}(a_{i+t}^{i})\right].
     \end{align*}
     Since $\mathcal{A}(a_{i+t}^{i}) \ne \mathcal{B}(a_{i+t}^{i})$, we have
-    \[ \mathcal{A}(a_{i+1}^{i})\cdot r_{i+1} - r_i\cdot\mathcal{B}(a_{i+1}^{i}) = \mathfrak{U}(a_{i+1}^{i}). \]
-    Besides, since $\mathcal{A}$, $\mathcal{B}$ and $\mathcal{U}$ are all $t$-periodic, the $r_{i}$ should be $t$-periodic.
+    \[ \mathcal{A}(a_{i+1}^{i})\cdot r_{i+1} - r_i\cdot\mathcal{B}(a_{i+1}^{i}) = \mathscr{D}(a_{i+1}^{i}). \]
+    Besides, since $\mathcal{A}$, $\mathcal{B}$ and $\mathscr{D}$ are all $t$-periodic, the $r_{i}$ should be $t$-periodic.
 \end{proof}
 In \cref{exa:continous-situation-with-exact-differential}, we see that for continuous systems, if the given derivation kernel is an appropriate differential, the result is a difference of exponents with equal coefficients. For general systems, given a specific $\{r_{i}\}$, we also expect to have same result.
 \begin{definition}
-    Say $\mathfrak{U}$ is an integral derivation of $\mathcal{A}$ and $\mathcal{B}$ that in \cref{thm:derivation-periodic-rule} that equivalents to
-    \[ \left.\left[\mathcal{A}(a_{i+t}^{i}) - \mathcal{B}(a_{i+t}^{i})\right]\ \right\vert \mathfrak{U}(a_{i+t}^{i}). \]
-    And $\mathfrak{U}_{i+1}^{i}$ is called the $i$-step differential.
+    Say $\mathscr{D}$ is an integral derivation of $\mathcal{A}$ and $\mathcal{B}$ that in \cref{thm:derivation-periodic-rule} that equivalents to
+    \[ \left.\left[\mathcal{A}(a_{i+t}^{i}) - \mathcal{B}(a_{i+t}^{i})\right]\ \right\vert \mathscr{D}(a_{i+t}^{i}). \]
+    And $\mathscr{D}_{i+1}^{i}$ is called the $i$-step differential.
 \end{definition}
 \begin{definition}
-    Given a ($\mathcal{A}$, $\mathcal{B}$)-derivation $\mathfrak{U} \in \partial_{*}(\mathcal{A}, \mathcal{B})$, if $\forall p, q\in \mathbb{P}(G)$, there is $\mathfrak{U}(p) = \mathfrak{U}(q)$, we say $\mathfrak{U}$ is kernel independent.
+    Given a ($\mathcal{A}$, $\mathcal{B}$)-derivation $\mathscr{D} \in \partial_{*}(\mathcal{A}, \mathcal{B})$, if $\forall p, q\in \mathbb{P}(G)$, there is $\mathscr{D}(p) = \mathscr{D}(q)$, we say $\mathscr{D}$ is kernel independent.
     We denote all kernel independent ($\mathcal{A}$, $\mathcal{B}$)-derivations as $\partial(\mathcal{A}, \mathcal{B})$.
 \end{definition}
 \begin{proposition}
     $\partial(\mathcal{A}, \mathcal{B}) = \partial_{1}(\mathcal{A}, \mathcal{B})$.
 \end{proposition}
 \begin{proof}
-    For any partition $\mathbb{P}(a) = \{a_i\}_{i\in I}$. We have $\mathfrak{U}(a_{i+1}) = \mathfrak{U}(a_{i})$, thus $\mathfrak{U}$ is 1-periodic on $a$.
+    For any partition $\mathbb{P}(a) = \{a_i\}_{i\in I}$. We have $\mathscr{D}(a_{i+1}) = \mathscr{D}(a_{i})$, thus $\mathscr{D}$ is 1-periodic on $a$.
 \end{proof}
-Finally back to the Collatz complement. From \cref{proposition:collatz-complement-basic-prop2}, we can verify that, with arguments $(\alpha, \beta, \gamma)$, Collatz complement $\mathfrak{A} \in \partial(\beta^{\mathcal{A}_{*}}, \alpha^{*})$, where the groupoid is $[\mathbb{Z}\times\mathbb{Z}]_{\rightsquigarrow}$ that $i \rightsquigarrow j$ as its element.
-Inseparable elements of it is $\mathbb{P}([\mathbb{Z}\times\mathbb{Z}]_{\rightsquigarrow}) = \{i \rightsquigarrow (i + 1) \mid i \in \mathbb{Z}\}$. And the kernel $\mathfrak{A}(i \rightsquigarrow i + 1) = \gamma \cdot \mathfrak{A}_{i+1}^{i} = \gamma$.
+Finally back to the Collatz complement. From \cref{proposition:collatz-complement-basic-prop2}, we can verify that, with arguments $(\alpha, \beta, \gamma)$, Collatz complement $\mathscr{A} \in \partial(\beta^{\mathcal{A}_{*}}, \alpha^{*})$, where the groupoid is $[\mathbb{Z}\times\mathbb{Z}]_{\rightsquigarrow}$ that $i \rightsquigarrow j$ as its element.
+Inseparable elements of it is $\mathbb{P}([\mathbb{Z}\times\mathbb{Z}]_{\rightsquigarrow}) = \{i \rightsquigarrow (i + 1) \mid i \in \mathbb{Z}\}$. And the kernel $\mathscr{A}(i \rightsquigarrow i + 1) = \gamma \cdot \mathscr{A}_{i+1}^{i} = \gamma$.
 Besides, the Collatz complement of Conway's extension of Collatz problem is actually those $\partial_{P}(\mathcal{A}, \mathcal{B})$, they are not kernel independent, but its kernels are $P$-periodic. Hence, no matter our Collatz complement, or Collatz complement of Conway's extension, just let $\mathcal{A}$ and $\mathcal{B}$ are $P$-periodic, they will all be periodic.
 
 What if we make the inseparable elements separable as well? If we use the same derivation formula to extend the Cauchy homomorphism in reverse, what do we get?
