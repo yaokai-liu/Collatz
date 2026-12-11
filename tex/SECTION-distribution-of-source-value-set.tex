@@ -22,24 +22,45 @@
 \begin{theorem}\label{thm:all-source-value-set-are-same-order}
 	$\forall a, b \in \widehat{\mathbb{N}}_\beta - \mathbb{S}_{\infty}$, we have $\lim_{M\to\infty}\frac{\card\{\mathbb{S}(a) \le M\}}{\card\{\mathbb{S}(b) \le M\}} > 0$.
 \end{theorem}
-
-\begin{lemma}
-	For $a \in \widehat{\mathbb{N}}_\beta - \mathbb{S}_{\infty}$, we have
-	\[ \left\lfloor \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a} \right\rfloor - 1 \le \card\{ \mathbb{S}_{1}(a) < M \} \le \left\lfloor \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a} \right\rfloor. \]
-	Here we need $ M > (\cor a - \gamma) / \alpha$.
+\begin{lemma}\label{lem:source-one-set-card}
+	For $b = f(\bm{v}; a) \in \mathbb{S}_{n}(a) - \mathbb{S}_{\infty}$, we have
+	\[\card\{ \mathbb{S}_{1}(b) \le M \} = \left\lfloor \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{f(\bm{v}; a)} \right\rfloor - \delta. \]
+	Here $\delta \in \{0, 1\}$ depends on $\chr a$, and we need $ M > (\cor b - \gamma) / \alpha$.
 \end{lemma}
 \begin{proof}
-	From \cref{thm:layers-of-reduce-space-and-source-value-set}, we have $A_k \in \{ \mathbb{S}_{1}(a) < M \} \Longleftrightarrow \frac{1}{\alpha}\beta^{k\Phi_1}\cdot \cor a - \frac{\gamma}{\alpha} < M$. Thus $k < \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor a}$. Notice that $\cor a = a \cdot \beta^{\chr a}$and $\chr a \le \Phi_1$.
-	Thus $k = \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor a}\right\rfloor = \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a} - \frac{\chr a}{\Phi_1}\right\rfloor \ge \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a}\right\rfloor - 1$. But $\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor a} \le \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a}$, thus $k \le \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a}\right\rfloor$.
+	From \cref{thm:layers-of-reduce-space-and-source-value-set}, we have $A_k \in \{ \mathbb{S}_{1}(b) \le M \} \Longleftrightarrow \frac{1}{\alpha}\beta^{k\Phi_1}\cdot \cor b - \frac{\gamma}{\alpha} \le M$. Thus $k \le \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor b}$. Notice that $\cor b = b \cdot \beta^{\chr b}$and $\chr b \le \Phi_1$.
+	Thus $k = \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor b}\right\rfloor = \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b} - \frac{\chr b}{\Phi_1}\right\rfloor \ge \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b}\right\rfloor - 1$. But $\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor b} \le \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b}$, thus $k \le \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b}\right\rfloor$.
+	Thus $\card\{ \mathbb{S}_{1}(b) \le M \} = k = \left\lfloor \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{f(\bm{v}; a)} \right\rfloor - \delta$.
 \end{proof}
-% \begin{lemma}
-% 	let $H(a; M) = \min\{n\in\mathbb{N}  \mid \{\mathbb{S}_{n}(a) \le M \} = \varnothing \}$, then for simple system, we have
-% 	\[ \lfloor\frac{1}{\Phi_1}\log_{\beta}(\alpha^{2} M + \alpha\gamma + \gamma)\rfloor - 2 \le H(a; M) \le \lfloor\frac{1}{\Phi_1}\log_{\beta}(\alpha^{2} M + \alpha\gamma + \gamma)\rfloor - 1 \]
-% \end{lemma}
+We denote $h(\bm{v}; a) = \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{f(\bm{v}; a)}$ and $ H_{b} = \left\lfloor h(\bm{v}; a) \right\rfloor$, then
+\[\card\{ \mathbb{S}_{1}(b) \le M \} = \left\lfloor h(\bm{v}; a) \right\rfloor - \delta = H_b - \delta.\]
+Notice that $f(\bm{v}; a) = \frac{\beta^{\mathcal{V}_{n}}}{\alpha^{n}}\cdot\left( a - \frac{\gamma}{\alpha}\cdot\sum_{i=0}^{n-1}\alpha^{n-i}\cdot\beta^{-\mathcal{V}_{n}^{i}} \right)$, then we also
+\begin{equation}
+	h(\bm{v}; a) = \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a - \gamma\cdot\sum_{i=0}^{n-1}\alpha^{n-i-1}\cdot\beta^{-\mathcal{V}_{n}^{i}}} + \frac{1}{\Phi_1} n\log_{\beta}\alpha - \frac{1}{\Phi_1}\mathcal{V}_{n}.
+\end{equation}
+It remainds us to consider the convergence of $\sum_{i=0}^{n-1}\alpha^{n-i-1}\beta^{-\mathcal{V}_{n}^{i}}$ and relationship between $\mathcal{V}_{n}$ and $\Phi_1$.
+% It can be also write as
+% \[ \card\{ \mathbb{S}_{1}(a) \le M \} = \left\lfloor \frac{1}{\Phi_1}\left(\log_{\beta}(\alpha M + \gamma) - \log_{\beta}a\right) \right\rfloor - \delta. \]
 \begin{lemma}
-	Given $a, b\in\widehat{\mathbb{N}}_{\beta} - \mathbb{S}_{\infty}$, we have $\lim_{M\to\infty}\frac{\card\{\mathbb{S}_{1}(a) \le M\}}{\card\{\mathbb{S}_{1}(b) \le M\}} = 1$.
+	For $b \in \mathbb{S}_{n}(a) - \mathbb{S}_{\infty}$, we have
+	\begin{align*}
+		\card\{ \mathbb{S}_{2}(a) \le M \}  &= \sum_{0 \le k \le h(M)}^{b_k\not\in\mathbb{S}_{\infty}} \card\{ \mathbb{S}_{1}(b_{k}) \le M \} = \frac{\alpha - 1}{2\alpha}H_b^2 + O\left(H_b\right).
+	\end{align*}
 \end{lemma}
-
+\begin{proof}
+	Since for $c \in \mathbb{S}_{1}(b) - \mathbb{S}_{\infty}$, suppose $c = \frac{1}{\alpha}(\beta^{k\Phi_1}\cor b - \gamma)$, from \cref{lem:source-one-set-card}, we have
+	\begin{align*}
+		\card\{ \mathbb{S}_{1}(b_{k}) \le M \} &= \left\lfloor \frac{1}{\Phi_1}\left(\log_{\beta}\frac{\alpha(\alpha M + \gamma)}{b - \epsilon_{k}(c)}\right) \right\rfloor - k - \delta^{(2)}_{k} \\
+		&= \left\lfloor \frac{1}{\Phi_1}\left(\log_{\beta}\frac{\alpha M + \gamma}{b - \epsilon_{k}(c)} + \log_{\beta}\alpha\right) \right\rfloor - k - \delta^{(2)}_{k} \\
+		&= H_{b} - k + O(1).
+	\end{align*}
+	Here $\epsilon_{k}(c) = \frac{\gamma}{\beta^{k\Phi_1 + \chr b}} \sim O(1)$. And the $\delta^{(2)}_{k}$ are a distribution depends on $\chr b$ and $\chr c$. It is ease to observe that $-1 \le \delta^{(2)} \le 1$.
+	Thus we have
+	\[ \sum_{0 \le k \le h(M)}^{b_k\not\in\mathbb{S}_{\infty}} \card\{ \mathbb{S}_{1}(b_{k}) \le M \} = \sum_{0 \le k \le h(M)}^{b_k\not\in\mathbb{S}_{\infty}} H_{b} - k + O(1) = \frac{\alpha - 1}{2\alpha}H_b^2 + O\left(H_b\right). \]
+	Because $h(M) = H_b + O(1)$ is to ensure the item will not be negative. Notice again, in this section, we are always discussing simple Collatz system, primitive source are cycly while $k$ increasing modulo $\alpha$, that's why there is $\frac{\alpha - 1}{\alpha}$.
+\end{proof}
+\begin{lemma}
+\end{lemma}
 \begin{proof}[Proof of \cref{thm:all-source-value-set-are-same-order}]
 	TODO.
 \end{proof}

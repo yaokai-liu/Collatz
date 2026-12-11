@@ -119,7 +119,7 @@ And we denote $\mathbb{P}(G) = \{ p \in G \mid p \text{ is inseparable}\}$. With
 \begin{example}\label{exa:continous-situation-with-exact-differential}
     All closed interval compose a groupoid
     \[\mathbb{G} = \left\{[a, b] \text{ : $[a, b]$ is closed interval on real number field $\mathbb{R}$}\right\}.\]
-    We have $\mathcal{F}[a, b] = \exp{\int_{a}^{b}f(x)\rmd x}$ and $\mathcal{G}[a, b] = \exp{\int_{a}^{b}g(x)\rmd x}$ are both in $\mathrm{Cauchy}(\mathbb{G}, \mathbb{R})$. Define
+    We have $\mathcal{F}[a, b] = \exp{\int_{a}^{b}f(x)\rmd x}$ and $\mathcal{G}[a, b] = \exp{\int_{a}^{b}g(x)\rmd x}$ are both in $\mathrm{Cauchy}(\mathbb{G}, \mathbb{R})$, here $f(x), g(x)$ continuous on $[a, b]$. Define
     \[ \mathfrak{U}[a, b] = \int_{a}^{b}\mathcal{F}[a, x]\mathcal{G}[x,b]\cdot(f(x) - g(x))\rmd x. \]
     We can verify that  $\mathfrak{U}\in \partial_{*}(\mathcal{F}, \mathcal{G})$. Its kernel is $f(x)\rmd x - g(x)\rmd x$.
 
@@ -136,15 +136,16 @@ And we denote $\mathbb{P}(G) = \{ p \in G \mid p \text{ is inseparable}\}$. With
     Also using the groupoid and functions. Define
     \[ \mathfrak{V}[a, b] = \int_{a}^{b}\mathcal{F}[a, x]\mathcal{G}[x,b]\rmd x. \]
     Then $\mathfrak{V} \in \partial(\mathcal{F}, \mathcal{G})$. We consider $f(x) = \mathcal{F}[x, x + \rmd x]$ and $g(x) = \mathcal{G}[x, x + \rmd x]$. If there is another function $t(x) = \mathcal{T}[x, x + \rmd x]  \not\equiv 0$ such that $f(x)t(x + \rmd x) - t(x)g(x) = \rmd x$, accoding to \cref{thm:homologic-theorem-of-derivations}, we also have
-    \[ \mathfrak{V}[a, b] = \mathcal{F}[a, b]\cdot s(b) - t(a)\cdot\mathcal{G}[a, b], \]
+    \[ \mathfrak{V}[a, b] = \mathcal{F}[a, b]\cdot t(b) - t(a)\cdot\mathcal{G}[a, b], \]
     which is also a difference of powers with different coefficients. However, in practice, with different step length $\rmd x$, the $s(x)$ and $t(x)$ are variable. Actually, to analytically resolve the $t(x)$ is as hard as to resolve the integral. But it may have a better behaivor in numeric methods.
 \end{example}
 
 \begin{definition}
-    With \cref{thm:integral-theorem-of-derivations}, we introduce a notation. Define
-    \[ \int_{\mathbb{T}(a)}\mathscr{D}\langle\mathcal{A}, \mathcal{B}\rangle = \sum_{p \in \mathbb{T}(a)}\mathcal{A}(a\backslash p)\cdot\mathscr{D}(p)\cdot\mathcal{B}(p/a) = \mathscr{D}(a). \]
-    we can see that, in this form, the derivation is unified with integration.
+    With \cref{thm:integral-theorem-of-derivations}, we introduce a notation. Given $\mathscr{D}\in\partial_{*}(\mathcal{A}, \mathcal{B})$, define
+    \[ \int_{\mathbb{T}(a)}\mathscr{D} = \sum_{p \in \mathbb{T}(a)}\mathcal{A}(a\backslash p)\cdot\mathscr{D}(p)\cdot\mathcal{B}(p/a) = \mathscr{D}(a). \]
+    We can see that, in this form, the derivation is unified with integration.
 \end{definition}
+It pushes us to consider the structure of inseparable path. Given $p \in \mathbb{P}(G)$, we may consider to extend the groupoid $G$ and ring $R$ to keep the equation $\mathscr{D}(p) = \int_{\mathbb{T}(p)}\mathscr{D}$ non-trivial.
 
 % \begin{definition}[varied derivation and varities of derivation]\label{def:varied-derivation-and-varities-of-derivation}
 % Define
@@ -212,9 +213,9 @@ If $\exists t\in I$ such that $\forall a_i\in \mathbb{P}(a)$, there is $F(a_{i+t
 \end{proof}
 \begin{theorem}\label{thm:derivation-periodic-rule}
     Suppose $R$ is an integral domain. Suppose $\mathcal{A}, \mathcal{B} \in \mathrm{O}_{t}(\mathbb{P}(a), R)$ and $\mathscr{D}\in\partial_{t}(\mathbb{P}(a), R)$. Finally suppose $\mathcal{A}(a_{i+t}^{i}) \ne \mathcal{B}(a_{i+t}^{i})$. Given $\{r_{i}\}\subset R$, we have
-    \[ r_i\cdot \left[\mathcal{A}(a_{i+t}^{i}) - \mathcal{B}(a_{i+t}^{i})\right] = \mathscr{D}(a_{i+t}^{i}) \]
+    \[ \mathscr{D}(a_{i+t}^{i}) = r_i\cdot \left[\mathcal{A}(a_{i+t}^{i}) - \mathcal{B}(a_{i+t}^{i})\right] \]
     holds for all $i\ge 0$ equivalents to $r_t =r_0$ and $\forall i < t$, there is
-    \[ \mathcal{A}(a_{i+1}^{i})\cdot r_{i+1} - r_i\cdot\mathcal{B}(a_{i+1}^{i}) = \mathscr{D}(a_{i+1}^{i}). \]
+    \[ \mathscr{D}(a_{i+1}^{i}) = \mathcal{A}(a_{i+1}^{i})\cdot r_{i+1} - r_i\cdot\mathcal{B}(a_{i+1}^{i}). \]
 \end{theorem}
 \begin{proof}
     $\Longleftarrow$: Trivial from \cref{thm:homologic-theorem-of-derivations}. \newline
@@ -251,7 +252,6 @@ In \cref{exa:continous-situation-with-exact-differential}, we see that for conti
 \begin{definition}
     Say $\mathscr{D}$ is an integral derivation of $\mathcal{A}$ and $\mathcal{B}$ that in \cref{thm:derivation-periodic-rule} that equivalents to
     \[ \left.\left[\mathcal{A}(a_{i+t}^{i}) - \mathcal{B}(a_{i+t}^{i})\right]\ \right\vert \mathscr{D}(a_{i+t}^{i}). \]
-    And $\mathscr{D}_{i+1}^{i}$ is called the $i$-step differential.
 \end{definition}
 \begin{definition}
     Given a ($\mathcal{A}$, $\mathcal{B}$)-derivation $\mathscr{D} \in \partial_{*}(\mathcal{A}, \mathcal{B})$, if $\forall p, q\in \mathbb{P}(G)$, there is $\mathscr{D}(p) = \mathscr{D}(q)$, we say $\mathscr{D}$ is kernel independent.

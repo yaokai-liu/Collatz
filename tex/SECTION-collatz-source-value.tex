@@ -29,6 +29,9 @@ With these we have
     Given $N > 0$, $f_{n}(\bm{v}) \le N \Longleftrightarrow \frac{\alpha^{n}\cdot N + \gamma\cdot\mathfrak{V}_{n}}{a\cdot \beta^{\mathcal{V}_{n}}} \ge 1$.
 \end{proposition}
 We denote $Z_{n}(N;\bm{v}) = \frac{\alpha^{n}\cdot N + \gamma\cdot\mathfrak{V}_{n}}{a\cdot \beta^{\mathcal{V}_{n}}}$, and we will see, it will play very import role in \cref{sec:distribution-of-source-value-set}.
+\begin{proposition}\label{prop:source-value-position-condition}
+    $f_{n}(\bm{v};b) > 0 \Longleftrightarrow b \ge \frac{\gamma}{\alpha}\sum_{i=0}^{n-1}\alpha^{n-i}\cdot\beta^{-\mathcal{V}_{n}^{i}}$.
+\end{proposition}
 \begin{theorem}\label{thm:vary-rule}
 Given $\Delta\bm{v} \in \mathbb{Z}^{n}$, view it as a $n$-length Collatz reduce sequence. Then we have
 \[ f_{n}(\bm{v} + \Delta\bm{v}) = \beta^{\Delta\mathcal{V}_{n}}\cdot f_{n}(\bm{v}) + \frac{\gamma}{\alpha^{n}} \cdot \nabla\cdot\mathfrak{V}_{n} = \beta^{\Delta\mathcal{V}_{n}}\cdot f_{n}(\bm{v}) + \frac{\gamma}{\alpha} \cdot \nabla\cdot\mathfrak{v}_{n}. \]

@@ -50,15 +50,17 @@ called the simplified reduce vector. If $\bm{a}$ is the reduce vector of number 
 \end{proposition}
 
 \begin{theorem}
-    Given a redude vectors $\bm{v}$ that $f_{n}(\bm{v}) \in \mathbb{N}$, then $\forall \Delta\bm{v}\in \mathbb{N}^{n}$, $\exists \bm{u}$ that $f_{n}(\bm{u}) \in \mathbb{N}$, such that $\simp\bm{u} = \simp\bm{v} + \Delta\bm{v} + \bm{\delta}$. Here $\bm{\delta}\in\{0, 1\}^{n}$.
+    For simple Collatz system. Given a redude vectors $\bm{v}$ that $f_{n}(\bm{v}) \in \mathbb{N}$, then $\forall \Delta\bm{v}\in \mathbb{N}^{n}$, $\exists \bm{u}$ that $f_{n}(\bm{u}) \in \mathbb{N}$, such that $\simp\bm{u} = \simp\bm{v} + \Delta\bm{v} + \bm{\delta}$. Here $\bm{\delta}\in\{0, 1\}^{n}$.
 \end{theorem}
 \begin{proof}
-    TODO.
+    Notice that the change of simpled reduce vector corresponds with the remainder of $f_{n}(\bm{v})$ modulo $\alpha$.
+    Thus at the $i$-th step (it's the $n-i$-th member), if $f_{i}(\bm{u}_{n-i:n}) \not\in\mathbb{S}_{\infty}$, we pick $\delta_{n-i} = 0$, or else pick $\delta_{n-i} = 1$.
+    Then the $f_{i}(\Phi_1(\simp\bm{v}_{n-i:n} + \Delta\bm{v}_{n-i:n} + \bm{\delta}_{n-i:n}) + \wchr\bm{u}_{n-i:n}) \not\in\mathbb{S}_{\infty}$.
+    It corresponds a source value of $\mathbb{S}_{i}(a)$, thus it is exact the reduce vector of this source value.
 \end{proof}
-\begin{corollary}
-    Given $\bm{a}\in\mathbb{V}_{n}(b)$. If $\forall\bm{v}\in\mathbb{V}_{n}(b)$ there is $f_{n}(\bm{v};b) \ge f_{n}(\bm{a};b)$, then we have $\bm{a} \in \Chr_{n}({b})$.
-\end{corollary}
+\begin{remark}
+    Notice that, there is usually $\wchr\bm{u} = \wchr\bm{v}$.
+\end{remark}
 
-Let us examine the $\wchr\bm{a}$ of $a$. \cref{thm:chr-not-change-with-adjust-of-alpha-Phi-k} tell us that while it depends on $a$, it is insensitive to the adjustments of times of $\alpha\Phi_k$; it means that in a given Collatz system, it reflects the common characteristics of the source values of this series of $a$. However, we must point out that for a broader adjustment, although $\Phi_1 \mid (\bm{a} - \wchr\bm{a})$ holds, $\Phi_k$ is not always divisible by $\Phi_1 \cdot \simp a_i$. In other words, these growths of $\simp a_i$ do not conform to the pattern revealed by \cref{cor:alpha-times-between-Phis}. Since the "adjustment operation" changes the remainder of the source value (see \cref{cor:remainder-after-change-reduce-vector-modulo-alpha}), adjustments other than those given in \cref{thm:chr-not-change-with-adjust-of-alpha-Phi-k} will alter the character vectors. Therefore, considering the effect of the adjustment operation on $\wchr\bm{a}$ is crucial for us.
+Let us examine the $\wchr\bm{a}$ of $a$. \cref{thm:chr-not-change-with-adjust-of-alpha-Phi-k} tell us that while it depends on $a$, it is insensitive to the adjustments of times of $\alpha\Phi_k$; it means that in a given Collatz system, it reflects the common characteristics of the source values of this series of $a$. However, we must point out that for a broader adjustment, although $\Phi_1 \mid (\bm{a} - \wchr\bm{a})$ holds, $\Phi_k$ is not always divisible by $\Phi_1 \cdot \simp a_i$. In other words, these growths of $\simp a_i$ do not conform to the pattern revealed by \cref{cor:alpha-times-between-Phis}. Since the "adjustment operation" changes the remainder of the source value (see \cref{cor:remainder-after-change-reduce-vector-modulo-alpha}), adjustments other than those given in \cref{thm:chr-not-change-with-adjust-of-alpha-Phi-k} will alter the character vectors. Therefore, considering the effect of the adjustment operation on $\wchr\bm{a}$ maybe is valuable for differential number theory. But here we just need to understand the $\norm{\wchr\bm{a}}_{\infty} \le 2\Phi_1$.
 
-TODO.
