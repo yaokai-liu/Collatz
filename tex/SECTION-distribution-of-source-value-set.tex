@@ -29,18 +29,21 @@ We denote $h(\bm{v}; a) = \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{f
 	h(\bm{v}; a) = \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a - \gamma\cdot\sum_{i=0}^{n-1}\alpha^{n-i-1}\cdot\beta^{-\mathcal{V}_{n}^{i}}} + \frac{1}{\Phi_1} n\log_{\beta}\alpha - \frac{1}{\Phi_1}\mathcal{V}_{n}.
 \end{equation}
 \end{definition}
-It remainds us to discussing the convergence of $\sum_{i=0}^{n-1}\alpha^{n-i-1}\beta^{-\mathcal{V}_{n}^{i}}$ and relationship between $\mathcal{V}_{n}$ and $\Phi_1$. But it will be discussing latter. Let's introduce a lemma to explain why we need a such formula.
+It remainds us to discussing the convergence of $\sum_{i=0}^{n-1}\alpha^{n-i-1}\beta^{-\mathcal{V}_{n}^{i}}$ and relationship between $\mathcal{V}_{n}$ and $\Phi_1$. But it will be discussing latter. Let's introduce a lemma to explain why we need a such function.
 \begin{lemma}\label{lem:source-one-set-card}
 	For $b = f(\bm{v}; a) \in \mathbb{S}_{n}(a) - \mathbb{S}_{\infty}$ and $b\not\rightsquigarrow b$, we have
-	\[\card\{ \mathbb{S}_{1}(b) \le M \} = \left\lfloor \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{f(\bm{v}; a)} \right\rfloor - \delta = \left\lfloor h(\bm{v}; a) \right\rfloor - \delta. \]
+	\[\card\{ \mathbb{S}_{1}(b) \le M \} = \left\lfloor h(\bm{v}; a) \right\rfloor - \delta. \]
 	Here $\delta \in \{0, 1\}$ depends on $\chr a$, and we need $ M > (\cor b - \gamma) / \alpha$.
 \end{lemma}
 \begin{proof}
-	From \cref{thm:layers-of-reduce-space-and-source-value-set}, we have $A_k \in \{ \mathbb{S}_{1}(b) \le M \} \Longleftrightarrow \frac{1}{\alpha}\beta^{k\Phi_1}\cdot \cor b - \frac{\gamma}{\alpha} \le M$. Thus $k \le \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor b}$. Notice that $\cor b = b \cdot \beta^{\chr b}$and $\chr b \le \Phi_1$.
-	Thus $k = \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor b}\right\rfloor = \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b} - \frac{\chr b}{\Phi_1}\right\rfloor \ge \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b}\right\rfloor - 1$. But $\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor b} \le \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b}$, thus $k \le \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b}\right\rfloor$.
-	Thus $\card\{ \mathbb{S}_{1}(b) \le M \} = k = \left\lfloor \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{f(\bm{v}; a)} \right\rfloor - \delta$.
+	From \cref{thm:layers-of-reduce-space-and-source-value-set}, we have $A_k \in \{ \mathbb{S}_{1}(b) \le M \} \Longleftrightarrow \frac{1}{\alpha}\beta^{k\Phi_1}\cdot \cor b - \frac{\gamma}{\alpha} \le M$. Thus we have $k \le \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor b}$. Notice that $\cor b = b \cdot \beta^{\chr b}$and $\chr b \le \Phi_1$.
+	Thus
+	\[ k = \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor b}\right\rfloor = \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b} - \frac{\chr b}{\Phi_1}\right\rfloor \ge \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b}\right\rfloor - 1. \]
+	But $\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor b} \le \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b}$, thus $k \le \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b}\right\rfloor$.
+	Finially, we have
+	\[ \card\{ \mathbb{S}_{1}(b) \le M \} = k = \left\lfloor \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b} \right\rfloor - \delta = \left\lfloor h(\bm{v}; a) \right\rfloor - \delta. \]
+	We denote $ H_{b} = \left\lfloor h(\bm{v}; a) \right\rfloor$ when $b = f(\bm{v}; a)$.
 \end{proof}
-And from now we denote $ H_{b} = \left\lfloor h(\bm{v}; a) \right\rfloor$ when $b = f(\bm{v}; a)$.
 \begin{example}
 	For $a \in \widehat{\mathbb{N}}_{\beta} - \mathbb{S}_{\infty}$ and $a\not\rightsquigarrow a$, we have
 	\begin{align*}
@@ -59,18 +62,20 @@ And from now we denote $ H_{b} = \left\lfloor h(\bm{v}; a) \right\rfloor$ when $
 	\[ \card\{ \mathbb{S}_{2}(a) \le M \} = \sum_{0 \le k \le H_{a}}^{a^{(k)}\not\in\mathbb{S}_{\infty}} \Big(H_{a} - k + O(1)\Big) = \frac{\alpha - 1}{2\alpha}H_a^2 + O\left(H_a\right). \]
 \end{proof}
 \begin{example}
-	For $a \in \widehat{N}_{\beta} - \mathbb{S}_{\infty}$ and $a\not\rightsquigarrow a$, when $n \ll M$, especially when $n \ll \log M$, we have
+	For $a \in \widehat{N}_{\beta} - \mathbb{S}_{\infty}$ and $a\not\rightsquigarrow a$, when $n \ll M$, precisely when $n \ll H_a$, we have
 	\begin{align*}
-		\card\{ \mathbb{S}_{n}(a) \le M \}  \sim \frac{1}{n!}\left(\frac{\alpha - 1}{\alpha}\right)^{n}\left\lfloor \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a} \right\rfloor^{n}.
+		\card\{ \mathbb{S}_{n}(a) \le M \}  \sim \frac{1}{n!}\left(\frac{\alpha - 1}{\alpha}H_a\right)^{n}.
 	\end{align*}
-	However, this conclusion is helpless of our problem.
+	It can be easily derived with induction method from $\mathbb{S}_{2}(a)$. However, this conclusion is helpless of our problem. Because $n \ll H_a$ is far not enough.
 \end{example}
-
-We have mention before, it is necessary to consider the summation item in \cref{equ:source-1-count-formula-1}. Now let's talk about it.
-Denote $\widetilde{\mathfrak{v}}_{n} = \sum_{i=0}^{n-1}\alpha^{n-i-1}\beta^{-\mathcal{V}_{n}^{i}}$ we have $\widetilde{\mathfrak{v}}_{n} = \beta^{-v_{n}}\sum_{i=0}^{n-1}\alpha^{n-i-1}\beta^{-\mathcal{V}_{n-1}^{i}}$. And
+We have mentioned before, it is necessary to consider the summation part of \cref{equ:source-1-count-formula-1}. Now let's talk about it.
+Denote $\widetilde{\mathfrak{v}}_{n} = \sum_{i=0}^{n-1}\alpha^{n-i-1}\beta^{-\mathcal{V}_{n}^{i}}$, we have
 \begin{equation}\label{equ:source-1-count-formula-2}
-	h(\bm{v};a) = \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a - \gamma\widetilde{\mathfrak{v}}_{n}} + \frac{1}{\Phi_1}n\log_{\beta}\alpha + \frac{1}{\Phi_1} \mathcal{V}_{n}.
+	h(\bm{v};a) = \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a - \gamma\widetilde{\mathfrak{v}}_{n}} + \frac{1}{\Phi_1}n\log_{\beta}\alpha - \frac{1}{\Phi_1} \mathcal{V}_{n}.
 \end{equation}
+And $\widetilde{\mathfrak{v}}_{n} = \beta^{-v_{n}}\sum_{i=0}^{n-1}\alpha^{n-i-1}\beta^{-\mathcal{V}_{n-1}^{i}} = \beta^{-v_{n}}\sum_{i=0}^{n-1}\prod_{j = i + 1}^{n-1}\frac{\alpha}{\beta^{v_j}}$.
+
+TODO.
 
 \begin{proof}[Proof of \cref{thm:all-source-value-set-are-same-order}]
 	TODO.
