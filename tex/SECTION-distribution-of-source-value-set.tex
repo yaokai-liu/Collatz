@@ -22,9 +22,17 @@
 \begin{theorem}\label{thm:all-source-value-set-are-same-order}
 	$\forall a, b \in \widehat{\mathbb{N}}_\beta - \mathbb{S}_{\infty}$, we have $\lim_{M\to\infty}\frac{\card\{\mathbb{S}(a) \le M\}}{\card\{\mathbb{S}(b) \le M\}} > 0$.
 \end{theorem}
+
+\begin{definition}\label{def:source-1-count-function}
+We denote $h(\bm{v}; a) = \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{f(\bm{v}; a)}$. Accoding to \cref{def:source-value-function}, it is exactly
+\begin{equation}\label{equ:source-1-count-formula-1}
+	h(\bm{v}; a) = \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a - \gamma\cdot\sum_{i=0}^{n-1}\alpha^{n-i-1}\cdot\beta^{-\mathcal{V}_{n}^{i}}} + \frac{1}{\Phi_1} n\log_{\beta}\alpha - \frac{1}{\Phi_1}\mathcal{V}_{n}.
+\end{equation}
+\end{definition}
+It remainds us to discussing the convergence of $\sum_{i=0}^{n-1}\alpha^{n-i-1}\beta^{-\mathcal{V}_{n}^{i}}$ and relationship between $\mathcal{V}_{n}$ and $\Phi_1$. But it will be discussing latter. Let's introduce a lemma to explain why we need a such formula.
 \begin{lemma}\label{lem:source-one-set-card}
 	For $b = f(\bm{v}; a) \in \mathbb{S}_{n}(a) - \mathbb{S}_{\infty}$ and $b\not\rightsquigarrow b$, we have
-	\[\card\{ \mathbb{S}_{1}(b) \le M \} = \left\lfloor \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{f(\bm{v}; a)} \right\rfloor - \delta. \]
+	\[\card\{ \mathbb{S}_{1}(b) \le M \} = \left\lfloor \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{f(\bm{v}; a)} \right\rfloor - \delta = \left\lfloor h(\bm{v}; a) \right\rfloor - \delta. \]
 	Here $\delta \in \{0, 1\}$ depends on $\chr a$, and we need $ M > (\cor b - \gamma) / \alpha$.
 \end{lemma}
 \begin{proof}
@@ -32,23 +40,14 @@
 	Thus $k = \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor b}\right\rfloor = \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b} - \frac{\chr b}{\Phi_1}\right\rfloor \ge \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b}\right\rfloor - 1$. But $\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor b} \le \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b}$, thus $k \le \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b}\right\rfloor$.
 	Thus $\card\{ \mathbb{S}_{1}(b) \le M \} = k = \left\lfloor \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{f(\bm{v}; a)} \right\rfloor - \delta$.
 \end{proof}
-We denote $h(\bm{v}; a) = \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{f(\bm{v}; a)}$ and $ H_{b} = \left\lfloor h(\bm{v}; a) \right\rfloor$, then
-\[\card\{ \mathbb{S}_{1}(b) \le M \} = \left\lfloor h(\bm{v}; a) \right\rfloor - \delta = H_b - \delta.\]
-Notice that $f(\bm{v}; a) = \frac{\beta^{\mathcal{V}_{n}}}{\alpha^{n}}\cdot\left( a - \frac{\gamma}{\alpha}\cdot\sum_{i=0}^{n-1}\alpha^{n-i}\cdot\beta^{-\mathcal{V}_{n}^{i}} \right)$, then we also
-\begin{equation}
-	h(\bm{v}; a) = \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a - \gamma\cdot\sum_{i=0}^{n-1}\alpha^{n-i-1}\cdot\beta^{-\mathcal{V}_{n}^{i}}} + \frac{1}{\Phi_1} n\log_{\beta}\alpha - \frac{1}{\Phi_1}\mathcal{V}_{n}.
-\end{equation}
-It remainds us to consider the convergence of $\sum_{i=0}^{n-1}\alpha^{n-i-1}\beta^{-\mathcal{V}_{n}^{i}}$ and relationship between $\mathcal{V}_{n}$ and $\Phi_1$.
-Denote $\widetilde{\mathfrak{v}}_{n} = \sum_{i=0}^{n-1}\alpha^{n-i-1}\beta^{-\mathcal{V}_{n}^{i}}$ we have $\widetilde{\mathfrak{v}}_{n} = \beta^{-v_{n}}\sum_{i=0}^{n-1}\alpha^{n-i-1}\beta^{-\mathcal{V}_{n-1}^{i}}$.
-% It can be also write as
-% \[ \card\{ \mathbb{S}_{1}(a) \le M \} = \left\lfloor \frac{1}{\Phi_1}\left(\log_{\beta}(\alpha M + \gamma) - \log_{\beta}a\right) \right\rfloor - \delta. \]
-\begin{lemma}
+And from now we denote $ H_{b} = \left\lfloor h(\bm{v}; a) \right\rfloor$ when $b = f(\bm{v}; a)$.
+\begin{example}
 	For $a \in \widehat{\mathbb{N}}_{\beta} - \mathbb{S}_{\infty}$ and $a\not\rightsquigarrow a$, we have
 	\begin{align*}
 		\card\{ \mathbb{S}_{2}(a) \le M \}  &= \sum_{a^{(k)}\in\mathbb{S}_1(a)}^{a^{(k)}\not\in\mathbb{S}_{\infty}} \card\{ \mathbb{S}_{1}(a^{(k)}) \le M \} = \frac{\alpha - 1}{2\alpha}H_a^2 + O\left(H_a\right).
 	\end{align*}
 	Here $a^{(k)} = f((\chr a + k\Phi_1); a) = \frac{1}{\alpha}(\beta^{k\Phi_1 + \chr a} \cdot a - \gamma)$.
-\end{lemma}
+\end{example}
 \begin{proof}
 	From \cref{lem:source-one-set-card}, we have
 	\begin{align*}
@@ -56,21 +55,29 @@ Denote $\widetilde{\mathfrak{v}}_{n} = \sum_{i=0}^{n-1}\alpha^{n-i-1}\beta^{-\ma
 		&= \left\lfloor \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a} \right\rfloor - k + O(1) \\
 		&= H_{a} - k + O(1).
 	\end{align*}
-	Here $\widetilde{\mathfrak{a}^{(k)}}_{1} = \frac{\gamma}{\beta^{k\Phi_1 + \chr a}} \sim O(1)$. And the $\delta^{(2)}_{k}$ are a distribution depends on $\chr a^{(k)}$ and $\chr a$. It is ease to observe that $-1 \le \delta_{k}^{(2)} \le 1$. And to ensure $\card\{ \mathbb{S}_{1}(a^{(k)}) \le M \} \ge 0$, we have $k \le H_{a}$ floating within $O(1)$. And we are discussing simple Collatz system there are $1/\alpha$ primitive sources, which predic appear when $k$ increasing. Thus we finally have
+	Here $\widetilde{\mathfrak{a}^{(k)}}_{1} = \frac{\gamma}{\beta^{k\Phi_1 + \chr a}} \sim O(1)$. And the $\delta^{(2)}_{k}$ are a distribution depends on $\chr a^{(k)}$ and $\chr a$. It is ease to observe that $-1 \le \delta_{k}^{(2)} \le 1$. And to ensure $\card\{ \mathbb{S}_{1}(a^{(k)}) \le M \} \ge 0$, we have $k \le H_{a}$ floating within $O(1)$. And we are discussing simple Collatz system thus there are $1/\alpha$ primitive sources, which periodically appear when $k$ increasing accoding to \cref{thm:simple-collatz-system-mod-eq-plus-s-gamma-nabla_1}. Thus we finally have
 	\[ \card\{ \mathbb{S}_{2}(a) \le M \} = \sum_{0 \le k \le H_{a}}^{a^{(k)}\not\in\mathbb{S}_{\infty}} \Big(H_{a} - k + O(1)\Big) = \frac{\alpha - 1}{2\alpha}H_a^2 + O\left(H_a\right). \]
 \end{proof}
-\begin{lemma}
-	For $a \in \widehat{N}_{\beta} - \mathbb{S}_{\infty}$ and $a\not\rightsquigarrow a$, we have
+\begin{example}
+	For $a \in \widehat{N}_{\beta} - \mathbb{S}_{\infty}$ and $a\not\rightsquigarrow a$, when $n \ll M$, especially when $n \ll \log M$, we have
 	\begin{align*}
 		\card\{ \mathbb{S}_{n}(a) \le M \}  \sim \frac{1}{n!}\left(\frac{\alpha - 1}{\alpha}\right)^{n}\left\lfloor \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a} \right\rfloor^{n}.
 	\end{align*}
-\end{lemma}
+	However, this conclusion is helpless of our problem.
+\end{example}
+
+We have mention before, it is necessary to consider the summation item in \cref{equ:source-1-count-formula-1}. Now let's talk about it.
+Denote $\widetilde{\mathfrak{v}}_{n} = \sum_{i=0}^{n-1}\alpha^{n-i-1}\beta^{-\mathcal{V}_{n}^{i}}$ we have $\widetilde{\mathfrak{v}}_{n} = \beta^{-v_{n}}\sum_{i=0}^{n-1}\alpha^{n-i-1}\beta^{-\mathcal{V}_{n-1}^{i}}$. And
+\begin{equation}\label{equ:source-1-count-formula-2}
+	h(\bm{v};a) = \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a - \gamma\widetilde{\mathfrak{v}}_{n}} + \frac{1}{\Phi_1}n\log_{\beta}\alpha + \frac{1}{\Phi_1} \mathcal{V}_{n}.
+\end{equation}
+
 \begin{proof}[Proof of \cref{thm:all-source-value-set-are-same-order}]
 	TODO.
 \end{proof}
 
 From Tao's result\cite{tao2022orbitscollatzmapattain}, when $(\alpha, \beta, \gamma) = (3, 2, 1)$, we have the logarithm density of $\mathbb{S}(1)$ is $1/2$. Suppose there's another number $b$ that $b \not\rightsquigarrow 1$, from \cref{prop:source-set-disjoint} we have $\mathbb{S}(b)\cap\mathbb{S}(1) = \varnothing$, that means the logarithm density of $\mathbb{S}(b)$ will be $0$. Since \cref{thm:infinite-layers} tell us $\mathbb{S}(b)$ can't be covered by finity layers. Thus, we guess source values of non-primitive source are not such different that one 0 and one full. If this is true, we can prove that $b$ will not exists. That means no one will not fall into cycle can escape from $1$.
-In other words, if we can prove the density of any nonempty source value set is not zero, we then prove \cref{conj:source-value-of-1-cover-all-odd-numbers}, which derives to the classic Collatz conjecture.
+In other words, if we can prove the density of any nonempty source value set is not zero, we then prove {Conjecture \ref{conj:alternative-of-classic-collatz}}, which derives to the classic Collatz conjecture.
 At the same time, we have to say, for general simple Collatz system instead of just $(3,2,1)$, there may not be a conclusion like the classic conjecture, but we can still classify their source value sets.
 
 % From \cref{thm:count-function-from-dirichlet-series} we have
