@@ -13,36 +13,31 @@
 
 	Now let's consider the relationship between $H$ and $M$. Since $\mathbb{S}_{n}(b)$ is a infinite set, thus given $ M' > M$, if $\forall n > H(M)$, there is $\{M < \mathbb{S}_{n}(b) \le M' \} = \varnothing$ that $\{\mathbb{S}_{n}(b)\le M'\} = \{\mathbb{S}_{n}(b)\le M\}$, then $H(M') = H(M)$. If $\exists n\ge H(M)$ such that $\{M < F_{n}(b) \le M' \} \ne \varnothing$, then we have $H(M') > H(M)$. Sum up, we have $H(M') \ge H(M)$, thus $H$ is increasing according to $M$.
 \end{proof}
-\begin{corollary}\label{cor:source-value-set-finite-decomposition}
-	Suppose $b\not\rightsquigarrow b$. For $H$ in \cref{thm:finite-layers-le-M} and $b\not\rightsquigarrow b$, we have
-	\[ \{\mathbb{S}(b) \le M\} =  \left\{\bigcup_{n=0}^{H-1}\mathbb{S}_{n}(b)\le M\right\} = \bigcup_{n=0}^{H-1}\{\mathbb{S}_{n}(b) \le M\}. \]
-\end{corollary}
+% \begin{corollary}\label{cor:source-value-set-finite-decomposition}
+% 	Suppose $b\not\rightsquigarrow b$. For $H$ in \cref{thm:finite-layers-le-M} and $b\not\rightsquigarrow b$, we have
+% 	\[ \{\mathbb{S}(b) \le M\} =  \left\{\bigcup_{n=0}^{H-1}\mathbb{S}_{n}(b)\le M\right\} = \bigcup_{n=0}^{H-1}\{\mathbb{S}_{n}(b) \le M\}. \]
+% \end{corollary}
 \cref{thm:finite-layers-le-M} Tell us that we can explore how $H$ increase with $M$ and the density of $\mathbb{S}(b)$ to predic how many top branches in this system. From result in \cref{sec:collatz-character-and-collatz-core}, we can resolve the $H$ and calculate how many source values less than $M$.
-
-\begin{theorem}\label{thm:all-source-value-set-are-same-order}
-	$\forall a, b \in \widehat{\mathbb{N}}_\beta - \mathbb{S}_{\infty}$, we have $\lim_{M\to\infty}\frac{\card\{\mathbb{S}(a) \le M\}}{\card\{\mathbb{S}(b) \le M\}} > 0$.
-\end{theorem}
-
 \begin{definition}\label{def:source-1-count-function}
-We denote $h(\bm{v}; a) = \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{f(\bm{v}; a)}$. Accoding to \cref{def:source-value-function}, it is exactly
+We denote $h(\bm{v}; a) =\log_{\beta}\frac{\alpha M + \gamma}{f(\bm{v}; a)}$. Accoding to \cref{def:source-value-function}, it is exactly
 \begin{equation}\label{equ:source-1-count-formula-1}
-	h(\bm{v}; a) = \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a - \gamma\cdot\sum_{i=0}^{n-1}\alpha^{n-i-1}\cdot\beta^{-\mathcal{V}_{n}^{i}}} + \frac{1}{\Phi_1} n\log_{\beta}\alpha - \frac{1}{\Phi_1}\mathcal{V}_{n}.
+	h(\bm{v}; a) = \log_{\beta}(\alpha M + \gamma) + n\log_{\beta}\alpha - \mathcal{V}_{n} - \log_{\beta}(a - \gamma\cdot\widetilde{\mathfrak{v}}_{n}).
 \end{equation}
 \end{definition}
 It remainds us to discussing the convergence of $\sum_{i=0}^{n-1}\alpha^{n-i-1}\beta^{-\mathcal{V}_{n}^{i}}$ and relationship between $\mathcal{V}_{n}$ and $\Phi_1$. But it will be discussing latter. Let's introduce a lemma to explain why we need a such function.
-\begin{lemma}\label{lem:source-one-set-card}
-	For $b = f(\bm{v}; a) \in \mathbb{S}_{n}(a) - \mathbb{S}_{\infty}$ and $b\not\rightsquigarrow b$, we have
-	\[\card\{ \mathbb{S}_{1}(b) \le M \} = \left\lfloor h(\bm{v}; a) \right\rfloor - \delta. \]
+\begin{theorem}\label{thm:source-one-set-card}
+	For $b = f(\bm{v}; a) \in \mathbb{S}_{n}(a) - \mathbb{S}_{\infty}$, we have
+	\[\card\{ \mathbb{S}_{1}(b) \le M \} = \left\lfloor  \frac{1}{\Phi_1} h(\bm{v}; a) \right\rfloor - \delta. \]
 	Here $\delta \in \{0, 1\}$ depends on $\chr a$, and we need $ M > (\cor b - \gamma) / \alpha$.
-\end{lemma}
+\end{theorem}
 \begin{proof}
 	From \cref{thm:layers-of-reduce-space-and-source-value-set}, we have $A_k \in \{ \mathbb{S}_{1}(b) \le M \} \Longleftrightarrow \frac{1}{\alpha}\beta^{k\Phi_1}\cdot \cor b - \frac{\gamma}{\alpha} \le M$. Thus we have $k \le \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor b}$. Notice that $\cor b = b \cdot \beta^{\chr b}$and $\chr b \le \Phi_1$.
 	Thus
 	\[ k = \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor b}\right\rfloor = \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b} - \frac{\chr b}{\Phi_1}\right\rfloor \ge \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b}\right\rfloor - 1. \]
 	But $\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor b} \le \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b}$, thus $k \le \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b}\right\rfloor$.
 	Finially, we have
-	\[ \card\{ \mathbb{S}_{1}(b) \le M \} = k = \left\lfloor \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b} \right\rfloor - \delta = \left\lfloor h(\bm{v}; a) \right\rfloor - \delta. \]
-	We denote $ H_{b} = \left\lfloor h(\bm{v}; a) \right\rfloor$ when $b = f(\bm{v}; a)$.
+	\[ \card\{ \mathbb{S}_{1}(b) \le M \} = k = \left\lfloor \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b} \right\rfloor - \delta = \left\lfloor \frac{1}{\Phi_1} h(\bm{v}; a) \right\rfloor - \delta. \]
+	We denote $ H_{b} = \left\lfloor \frac{1}{\Phi_1} h(\bm{v}; a) \right\rfloor$ when $b = f(\bm{v}; a)$.
 \end{proof}
 \begin{example}
 	For $a \in \widehat{\mathbb{N}}_{\beta} - \mathbb{S}_{\infty}$ and $a\not\rightsquigarrow a$, we have
@@ -52,36 +47,58 @@ It remainds us to discussing the convergence of $\sum_{i=0}^{n-1}\alpha^{n-i-1}\
 	Here $a^{(k)} = f((\chr a + k\Phi_1); a) = \frac{1}{\alpha}(\beta^{k\Phi_1 + \chr a} \cdot a - \gamma)$.
 \end{example}
 \begin{proof}
-	From \cref{lem:source-one-set-card}, we have
+	From \cref{thm:source-one-set-card}, we have
 	\begin{align*}
 		\card\{ \mathbb{S}_{1}(a^{(k)}) \le M \} &= \left\lfloor \frac{1}{\Phi_1}\left(\log_{\beta}\frac{\alpha M + \gamma}{a - \widetilde{\mathfrak{a}^{(k)}}_{1}}\right) + \frac{1}{\Phi_1}\log_{\beta}\alpha  - k \right\rfloor - \delta^{(2)}_{k} \\
 		&= \left\lfloor \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a} \right\rfloor - k + O(1) \\
 		&= H_{a} - k + O(1).
 	\end{align*}
-	Here $\widetilde{\mathfrak{a}^{(k)}}_{1} = \frac{\gamma}{\beta^{k\Phi_1 + \chr a}} \sim O(1)$. And the $\delta^{(2)}_{k}$ are a distribution depends on $\chr a^{(k)}$ and $\chr a$. It is ease to observe that $-1 \le \delta_{k}^{(2)} \le 1$. And to ensure $\card\{ \mathbb{S}_{1}(a^{(k)}) \le M \} \ge 0$, we have $k \le H_{a}$ floating within $O(1)$. And we are discussing simple Collatz system thus there are $1/\alpha$ primitive sources, which periodically appear when $k$ increasing accoding to \cref{thm:simple-collatz-system-mod-eq-plus-s-gamma-nabla_1}. Thus we finally have
+	Here $\widetilde{\mathfrak{a}^{(k)}}_{1} = \frac{\gamma}{\beta^{k\Phi_1 + \chr a}} \sim O(1)$. And the $\delta^{(2)}_{k}$ are a distribution depends on $\chr a^{(k)}$ and $\chr a$. It is ease to observe that $-1 \le \delta_{k}^{(2)} \le 1$. And to ensure $\card\{ \mathbb{S}_{1}(a^{(k)}) \le M \} \ge 0$, we have $k \le H_{a}$ floating within $O(1)$. And we are discussing simple Collatz system thus there are $1/\alpha$ primitive sources, which periodically appear when $k$ increasing according to \cref{thm:simple-collatz-system-mod-eq-plus-s-gamma-nabla_1}. Thus we finally have
 	\[ \card\{ \mathbb{S}_{2}(a) \le M \} = \sum_{0 \le k \le H_{a}}^{a^{(k)}\not\in\mathbb{S}_{\infty}} \Big(H_{a} - k + O(1)\Big) = \frac{\alpha - 1}{2\alpha}H_a^2 + O\left(H_a\right). \]
 \end{proof}
-\begin{example}
+\begin{example}\label{exa:approximate-formula-n-far-less-M}
 	For $a \in \widehat{N}_{\beta} - \mathbb{S}_{\infty}$ and $a\not\rightsquigarrow a$, when $n \ll M$, precisely when $n \ll H_a$, we have
 	\begin{align*}
 		\card\{ \mathbb{S}_{n}(a) \le M \}  \sim \frac{1}{n!}\left(\frac{\alpha - 1}{\alpha}H_a\right)^{n}.
 	\end{align*}
 	It can be easily derived with induction method from $\mathbb{S}_{2}(a)$. However, this conclusion is helpless of our problem. Because $n \ll H_a$ is far not enough.
 \end{example}
-We have mentioned before, it is necessary to consider the summation part of \cref{equ:source-1-count-formula-1}. Now let's talk about it.
-Denote $\widetilde{\mathfrak{v}}_{n} = \sum_{i=0}^{n-1}\alpha^{n-i-1}\beta^{-\mathcal{V}_{n}^{i}}$, we have
-\begin{equation}\label{equ:source-1-count-formula-2}
-	h(\bm{v};a) = \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a - \gamma\widetilde{\mathfrak{v}}_{n}} + \frac{1}{\Phi_1}n\log_{\beta}\alpha - \frac{1}{\Phi_1} \mathcal{V}_{n}.
-\end{equation}
-And $\widetilde{\mathfrak{v}}_{n} = \beta^{-v_{n}}\sum_{i=0}^{n-1}\alpha^{n-i-1}\beta^{-\mathcal{V}_{n-1}^{i}} = \beta^{-v_{n}}\sum_{i=0}^{n-1}\prod_{j = i + 1}^{n-1}\frac{\alpha}{\beta^{v_j}}$.
 
-TODO.
+We have mentioned before, it is necessary to consider the summation part of \cref{equ:source-1-count-formula-1}. Now let's talk about it.
+Looking the \cref{equ:source-1-count-formula-1}, we can separate the $h(\bm{v}; a)$ in two part:
+\begin{align*}
+	h_{1}(\bm{v}; a) &= \log_{\beta}(\alpha M + \gamma) + n\log_{\beta}\alpha - \mathcal{V}_{n}, \\
+	h_{2}(\bm{v}; a) &= \log_{\beta}(a - \gamma\cdot\widetilde{\mathfrak{v}}_{n}).
+\end{align*}
+And $h(\bm{v}; a) = h_{1}(\bm{v}; a) - h_{2}(\bm{v}; a)$. When $a$ is given but $M, n$ are very large, they both provide limitations of $\bm{v}$.
+% Since $a$ is finite, thus $h_{2}(\bm{v}; a)$ must be finite, while $h_{1}(\bm{v}; a)$ will may be very large, so $h(\bm{v}; a) = h_{1}(\bm{v}; a) + O(1)$.
+$h_{2}(\bm{v}; a)$ requires $a - \gamma\cdot\widetilde{\mathfrak{v}}_{n} > 0$ which requires $\norm{\bm{v}}_{1,\rm{acc}}$ not too small, and $h_{1}(\bm{v}; a)$ requires $\mathcal{V}_{n}$ not too large (controlled by $M$ and $n$).
+
+In \cref{exa:approximate-formula-n-far-less-M}, we have ignored the $\widetilde{\mathfrak{v}}_{n}$, and hence a lot of source values escape our counting.
+So we have to reconsider when $0 < a - \gamma\cdot\widetilde{\mathfrak{v}}_{n} \ll 1$ which means $\widetilde{\mathfrak{v}}_{n}$ very to $a/\gamma$. They provide a lot of positive contributions to final $h(\bm{v};a)$.
+
+At first we have to specify that when $n \to \infty$, the $M$ remains constant. And $a$ should be constant regardless of how $M$ or $n$ varies. Obverse that
+\[ \widetilde{\mathfrak{v}}_{n} = \beta^{-v_{n}}\sum_{i=0}^{n-1}\alpha^{n-i-1}\beta^{-\mathcal{V}_{n-1}^{i}} = \beta^{-v_{n}}\sum_{i=0}^{n-1}\prod_{j = i}^{n-2}\alpha/\beta^{v_{j+1}}.  \]
+If $\norm{\bm{v}}_1\le \log_{\beta}\alpha$, then $\exists N > 0$ such that $\forall n > N$, there is $\prod_{j = i}^{n-2}\alpha/\beta^{v_{j+1}} \ge 1$, which means $\widetilde{\mathfrak{v}}_{n} \to \infty$. Thus, we have to ensure $\norm{\bm{v}}_1 > \log_{\beta}\alpha$ which derives $n\log_{\beta}\alpha - \mathcal{V}_{n} < 0$.
+
+According to \cref{prop:chr-vary}, perturbing a single entry of $\bm{v}$, suppose $v'_{s} = v_{s} + k\Phi_1$, we have $\forall i < s$, there is $\abs{v'_{i} - v_{i}} \le \Phi_1$. Thus we can use $\widetilde{\mathfrak{v}}_{s}$ to evaluate $\widetilde{\mathfrak{v}}'_{s}$. Using notation similar to that in \cref{thm:vary-rule}, we obtain
+\[ \nabla_s\cdot\widetilde{\mathfrak{v}}_{n} = \widetilde{\mathfrak{v}}'_{n} - \widetilde{\mathfrak{v}}_{n} \le \beta^{-\Phi_1} \cdot \widetilde{\mathfrak{v}}_{s} \cdot  (\beta^{-k\Phi_1} - 1) \cdot \alpha^{n-s}\beta^{-\mathcal{V}^{s}_{n}}. \]
+This indicates that with the $s$ increasing from $1$ to $n$, the variation is getting larger on influence on the series. Thus to keep $a - \gamma\cdot\widetilde{\mathfrak{v}}_{n} \ll 1$, the $s$ cannot increase very large and $k$ also should be very finite, or else the $\gamma\cdot\widetilde{\mathfrak{v}}_{n}$ will significantly leave $a$, and then $h_{2}(\bm{v};a)$ getting positive and hence finite.
+\begin{lemma}
+	Given $0 < c \le 1$, we have $\frac{\card\{b \in \mathbb{S}_{n}(a)\mid a - \gamma\cdot\widetilde{\mathfrak{b}}_{n} \le c \text{ and } b \le M \}}{\card\{b \in \mathbb{S}_{n}(a)\mid b \le M \}} \sim O(c^{n})$.
+\end{lemma}
+\begin{proof}
+    TODO.
+\end{proof}
+\begin{theorem}\label{thm:all-source-value-set-are-same-order}
+	$\forall a, b \in \widehat{\mathbb{N}}_\beta - \mathbb{S}_{\infty}$, we have $\lim_{M\to\infty}\frac{\card\{\mathbb{S}(a) \le M\}}{\card\{\mathbb{S}(b) \le M\}} > 0$.
+\end{theorem}
 
 \begin{proof}[Proof of \cref{thm:all-source-value-set-are-same-order}]
 	TODO.
 \end{proof}
 
-From Tao's result\cite{tao2022orbitscollatzmapattain}, when $(\alpha, \beta, \gamma) = (3, 2, 1)$, we have the logarithm density of $\mathbb{S}(1)$ is $1/2$. Suppose there's another number $b$ that $b \not\rightsquigarrow 1$, from \cref{prop:source-set-disjoint} we have $\mathbb{S}(b)\cap\mathbb{S}(1) = \varnothing$, that means the logarithm density of $\mathbb{S}(b)$ will be $0$. Since \cref{thm:infinite-layers} tell us $\mathbb{S}(b)$ can't be covered by finity layers. Thus, we guess source values of non-primitive source are not such different that one 0 and one full. If this is true, we can prove that $b$ will not exists. That means no one will not fall into cycle can escape from $1$.
+From Tao's result\cite{tao2022orbitscollatzmapattain}, when $(\alpha, \beta, \gamma) = (3, 2, 1)$, we have the logarithm density of $\mathbb{S}(1)$ is $1/2$. Suppose there's another number $b$ that $b \not\rightsquigarrow 1$, from \cref{prop:source-set-disjoint} we have $\mathbb{S}(b)\cap\mathbb{S}(1) = \varnothing$, that means the logarithm density of $\mathbb{S}(b)$ will be $0$. Since \cref{thm:infinite-layers} tell us $\mathbb{S}(b)$ can't be covered by finite layers. Thus, we guess source values of non-primitive source are not such different that one 0 and one full. If this is true, we can prove that $b$ will not exists. That means no one will not fall into cycle can escape from $1$.
 In other words, if we can prove the density of any nonempty source value set is not zero, we then prove {Conjecture \ref{conj:alternative-of-classic-collatz}}, which derives to the classic Collatz conjecture.
 At the same time, we have to say, for general simple Collatz system instead of just $(3,2,1)$, there may not be a conclusion like the classic conjecture, but we can still classify their source value sets.
 

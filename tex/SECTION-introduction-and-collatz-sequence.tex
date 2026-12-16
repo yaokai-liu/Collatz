@@ -37,14 +37,14 @@ With these we have
     For number $a \in \widehat{\mathbb{N}}_{{\beta}}$, define the sequence $\left\{a_{k}\right\}_{k = 0}^{\infty} \subset \widehat{\mathbb{N}}_{{\beta}}$ named Collatz sequence and $\{\val(a;k)\}$ named Collatz reduce sequence with
     \begin{align*}
         &a_0=a, \\
-        &\val(a;k) = 0, \\
+        &\val(a;0) = 0, \\
         &a_{k+1} = \frac{\alpha\cdot a_{k} + \gamma}{\beta^{\val(a;k + 1)}} = \rel_{\beta}(\alpha\cdot a_{k} + \gamma), \\
         &\val(a;k+1) = \val_{\beta}(\alpha\cdot a_k + \gamma).
     \end{align*}
 \end{definition}
 In fact, this definition is precisely the generalization of the Syracuse function\cite{wikipediaCollatzConjecture} to arbitrary arguments. 
 \begin{definition}\label{def:collatz-accumulation}
-    Given a sequence of number $\{v_{i}\}\subset\mathbb{N}$, finite or infinite terms. $\forall m, n \in \mathbb{N}$ that $n \ge m$, denote $\mathcal{V}_{n}^{m} = \sum_{i=m}^{n-1}v_{i}$ named accumulation from $m$ to $n$.
+    Given a sequence of number $\{v_{i}\}_{i=0}^{\infty}\subset\mathbb{N}$, finite or infinite terms. $\forall m, n \in \mathbb{N}$ that $n \ge m$, denote $\mathcal{V}_{n}^{m} = \sum_{i=m}^{n-1}v_{i + 1}$ named accumulation from $m$ to $n$.
     Specially when $m = 0$, we omit the superscript, that $\mathcal{V}_n = \mathcal{V}_n^{0}$.
 \end{definition}
 Normally, we will always lowercase letters like $u$, $v$, $w$, $\cdots$ to represent elements of some sequences or vectors.
@@ -86,10 +86,10 @@ If $a = b$, then $\forall k \in \mathbb{N}$, there is $a_k = b_k$ and $\val(a;k)
 \end{proposition}
 \begin{proposition}\label{proposition:equivalent-between-collatz-conjecture-and-our-definition}
 Let arguments $(\alpha, \beta, \gamma) = (3, 2, 1)$.
-For all odd number $a$, let $a'_{i_k}$ be the $k$-th odd number in \cref{conjecture:original-conjecture} and $a_k$ be the $k$-th element of Collatz sequence of $a$, then $\forall k \in \mathbb{N}$,  we have $a_{k} = a'_{i_{k}}$.
+For all odd number $a$, let $a'_{i_k}$ be the $k$-th odd number in {Conjecture \ref{conjecture:original-conjecture}} and $a_k$ be the $k$-th element of Collatz sequence of $a$, then $\forall k \in \mathbb{N}$,  we have $a_{k} = a'_{i_{k}}$.
 \end{proposition}
 \begin{proof}
-    Let $a'_{i}$ be the $i$-th number in \cref{conjecture:original-conjecture}, and $a'_{i_k}$ be the $k$-th odd number in it.\newline
+    Let $a'_{i}$ be the $i$-th number in {Conjecture \ref{conjecture:original-conjecture}}, and $a'_{i_k}$ be the $k$-th odd number in it.\newline
     First, we have $a_{0} = a = a'_0 = a'_{i_0}$;\newline
     Second, if $a_{k} = a'_{i_k}$. Suppose $s_{k+1} = \val_{\beta}(3a'_{i_k} + 1)$. We have
     \[ s_{k+1} = \val_{\beta}(3a_k + 1) = \val(a;k+1). \]
@@ -105,7 +105,7 @@ For all odd number $a$, let $a'_{i_k}$ be the $k$-th odd number in \cref{conject
     \[ a_{k+1} = (3a_k + 1) / 2^{\val(a;k+1)} = (3a'_{i_k} + 1) / 2^{s_{k+1}} = a'_{i_k+s_k} = a'_{i_{k+1}}. \]
     Sum up, we proved this proposition.
 \end{proof}
-\cref{proposition:equivalent-between-collatz-conjecture-and-our-definition} ensures our definition of Collatz sequence is equivalent with the iterative function in \cref{conjecture:original-conjecture}.
+\cref{proposition:equivalent-between-collatz-conjecture-and-our-definition} ensures our definition of Collatz sequence is equivalent with the iterative function in {Conjecture \ref{conjecture:original-conjecture}}.
 Because for even numbers, we can easily figure out that every even number will reduce to an odd number at first.
 In that situation, the proposition holds as well.
 With this proposition, we can describe the Collatz Conjecture with the Collatz sequence:
@@ -117,11 +117,14 @@ for any odd number $a \in \widehat{\mathbb{N}}_{2}$, it's Collatz sequence will 
 
 This article involves many terms like $\textstyle \sum_{i = 0}^{k - 1}\beta^{\mathcal{A}_i}\cdot \alpha^{k-i-1}$. We first define some notations to represent them:
 \begin{definition}\label{definition:collatz-complement}
-    Given a sequence of number $\{v_{i}\}\subset\mathbb{N}$, finite or infinite terms, we have $\mathcal{A}_{n}^{m}$. Now we define $\mathfrak{A}_n^{m}$ called Collatz complement of $\{v_{i}\}$ at $n$ relative to $m$ with
-    \[ \mathfrak{A}_n^{m} = \sum_{i = m}^{n - 1}\beta^{\mathcal{A}_i^{m}}\cdot\alpha^{n-i-1} \in \mathbb{N}. \]
-    And define $\mathfrak{a}_n^{m}$ called reduced Collatz complement of $a$ at $n$ relative to $m$ with
-    \[ \mathfrak{a}_n^{m} = \frac{\mathfrak{A}_n^{m}}{\alpha^{n-1}} = \sum_{i = m}^{n - 1}\frac{\beta^{\mathcal{A}_i^{m}}}{\alpha^{i}} \in \mathbb{Q}. \]
-    Also, they can be omitted the superscript $m$ when $m = 0$ that $\mathfrak{A}_n = \mathfrak{A}_n^{0}$, and $\mathfrak{a}_n = \mathfrak{a}_n^{0}$.
+    Given a sequence of number $\{v_{i}\}\subset\mathbb{N}$, finite or infinite terms, we have $\mathcal{V}_{n}^{m}$. Now we define $\mathfrak{V}_n^{m}$ called Collatz complement of $\{v_{i}\}$ at $n$ relative to $m$ with
+    \[ \mathfrak{V}_n^{m} = \sum_{i = m}^{n - 1}\beta^{\mathcal{V}_i^{m}}\cdot\alpha^{n-i-1} \in \mathbb{N}. \]
+    And define $\mathfrak{v}_n^{m}$ called reduced Collatz complement and $\widetilde{\mathfrak{v}}_{n}^{m}$ called normed reduced Collatz complement of $\{v_{i}\}$ at $n$ relative to $m$ with
+    \begin{align*}
+        \mathfrak{v}_n^{m} &= \frac{\mathfrak{V}_n^{m}}{\alpha^{n-1}} = \sum_{i = m}^{n - 1}\frac{\beta^{\mathcal{A}_i^{m}}}{\alpha^{i}}, \\
+        \widetilde{\mathfrak{v}}_{n}^{m} &= \sum_{i=m}^{n-1}\frac{\alpha^{n-i-1}}{\beta^{\mathcal{V}_{n}^{i}}} = \mathfrak{A}_n^{m} / \frac{\beta^{\mathcal{A}_{n}^{m}}}{\alpha^{n-m}}.
+    \end{align*}
+    Also, they can be omitted the superscript $m$ when $m = 0$ that $\mathfrak{V}_n = \mathfrak{V}_n^{0}$, $\mathfrak{v}_n = \mathfrak{v}_n^{0}$, and $\widetilde{\mathfrak{v}}_n = \widetilde{\mathfrak{v}}_n^{0}$.
 \end{definition}
 
 If $\{v_{i}\}$ is the Collatz reduces of a number, to avoid repeating the explanation each time, without further explanation, we will use the same letter of the Collatz accumulation but uppercase fraktur font to represent Collatz complement, and the same letter but lowercase fraktur font to represent reduced Collatz complement.
