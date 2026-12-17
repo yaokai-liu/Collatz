@@ -2,7 +2,7 @@
 \section{Introduction and Collatz Sequence}\label{sec:introduction-and-collatz-sequence} % (fold)
 Our story starts from the $3n + 1$ Conjecture, hereinafter referred to as the Collatz conjecture, which is defined as follows:
 \begin{conjecture}[Collatz Conjecture]\label{conjecture:original-conjecture}
-Given a number $a_0 = a \in \mathbb{N}$, we have the modulor arithmetic notation
+Given a number $a_0 = a \in \mathbb{N}$, we have the modular arithmetic notation
 \[a_{k+1} = \left\{\begin{aligned}
     &a_{k}/2, &a_{k}\equiv 0\pmod{2}, \\
     &3a_{k}+1, &a_{k}\equiv 1\pmod{2},
@@ -119,7 +119,7 @@ This article involves many terms like $\textstyle \sum_{i = 0}^{k - 1}\beta^{\ma
 \begin{definition}\label{definition:collatz-complement}
     Given a sequence of number $\{v_{i}\}\subset\mathbb{N}$, finite or infinite terms, we have $\mathcal{V}_{n}^{m}$. Now we define $\mathfrak{V}_n^{m}$ called Collatz complement of $\{v_{i}\}$ at $n$ relative to $m$ with
     \[ \mathfrak{V}_n^{m} = \sum_{i = m}^{n - 1}\beta^{\mathcal{V}_i^{m}}\cdot\alpha^{n-i-1} \in \mathbb{N}. \]
-    And define $\mathfrak{v}_n^{m}$ called reduced Collatz complement and $\widetilde{\mathfrak{v}}_{n}^{m}$ called normed reduced Collatz complement of $\{v_{i}\}$ at $n$ relative to $m$ with
+    And define $\mathfrak{v}_n^{m}$ called reduced Collatz complement and $\widetilde{\mathfrak{v}}_{n}^{m}$ called normalized reduced Collatz complement of $\{v_{i}\}$ at $n$ relative to $m$ with
     \begin{align*}
         \mathfrak{v}_n^{m} &= \frac{\mathfrak{V}_n^{m}}{\alpha^{n-1}} = \sum_{i = m}^{n - 1}\frac{\beta^{\mathcal{A}_i^{m}}}{\alpha^{i}}, \\
         \widetilde{\mathfrak{v}}_{n}^{m} &= \sum_{i=m}^{n-1}\frac{\alpha^{n-i-1}}{\beta^{\mathcal{V}_{n}^{i}}} = \mathfrak{A}_n^{m} / \frac{\beta^{\mathcal{A}_{n}^{m}}}{\alpha^{n-m}}.

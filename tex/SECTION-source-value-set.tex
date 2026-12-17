@@ -23,7 +23,7 @@ Specially, we define $\mathbb{V}_0(B) = \varnothing$ and $\mathbb{S}_0(B) = B$. 
     If $b \not\rightsquigarrow b$, then $\forall n \ge 1$, $\mathbb{S}_{n}(b) \cap \bigcup_{k = 0}^{n-1}\mathbb{S}_{k}(b) = \varnothing$.
 \end{proposition}
 \begin{proof}
-    If $\exists m \le n$, $\mathbb{S}_{m}(b) \cap \mathbb{S}_{n}(b) \ne \varnothing$, $\exists a \in \mathbb{S}_{m}(b) \cap \mathbb{S}_{n}(b)$ such that $a \rightsquigarrow a$. Notice that $a \rightsquigarrow b$, thus $b\rightsquigarrow b$. That's a confliction with $b \not\rightsquigarrow b$.
+    If $\exists m \le n$, $\mathbb{S}_{m}(b) \cap \mathbb{S}_{n}(b) \ne \varnothing$, $\exists a \in \mathbb{S}_{m}(b) \cap \mathbb{S}_{n}(b)$ such that $a \rightsquigarrow a$. Notice that $a \rightsquigarrow b$, thus $b\rightsquigarrow b$. That conflicts with $b \not\rightsquigarrow b$.
 \end{proof}
 \begin{proposition}
     If $b \not\rightsquigarrow b$, then $\forall r, s\in\mathbb{S}_{n}(b)$, we have $r \not\rightsquigarrow s \not\rightsquigarrow r$.
@@ -96,7 +96,7 @@ Of course, the condition of $\nabla\cdot\mathfrak{V}_{n}$ should be satisfied an
     In conclusion, the theorem holds for $\mathbb{S}_{n + 1}(b)$. We can also verify from the above derivation that the conclusion regarding $\mathbb{V}_{n+1}(b)$ also holds.
 \end{proof}
 \begin{corollary}\label{cor:source-value-set-equivlants-its-pre-ker-set}
-    $\alpha\mathbb{S}_{n+1}(b) + \gamma = \mathbb{B}\otimes\cor\mathbb{S}_{n}(b)$. The decomposition is uniqe.
+    $\alpha\mathbb{S}_{n+1}(b) + \gamma = \mathbb{B}\otimes\cor\mathbb{S}_{n}(b)$. The decomposition is unique.
 \end{corollary}
 \begin{example}\label{coro:layers-of-reduce-space-and-source-value-set-on-3-2-1}
     Suppose $(\alpha, \beta, \gamma) = (3,2,1)$.
@@ -130,10 +130,10 @@ We may wary about if there's only finite layers could be traced back, but
 	If $b \not\rightsquigarrow b$. Since $b\not\in\mathbb{S}_{\infty}$, from \cref{prop:gcd-1-derive-not-all-primitive}, we have $\mathbb{S}_{N}(b) \not\subset \mathbb{S}_{\infty}$. That means $\mathbb{S}_{N + 1}(b) \ne \varnothing$.
 	From \cref{prop:non-cycle-layer-independent}, $\forall N \ge 0$ there is
 	\[\mathbb{S}(b) - \bigcup_{n=0}^{N}\mathbb{S}_{n}(b) \supset \mathbb{S}_{N+1}(b) - \bigcup_{n=0}^{N}\mathbb{S}_{n}(b) = \mathbb{S}_{N+1}(b) \ne \varnothing.\]
-	If $b \rightsquigarrow b$. Suppose it's a $t$-period cycle, then $b \in\mathbb{S}_{t}(b)$. From \cref{thm:layers-of-reduce-space-and-source-value-set}, we can just pick $a = \beta^{\Phi_1}\cdot b + \nabla_1\in\mathbb{S}_{t}(b)$, we have $a \rightsquigarrow b \not\rightsquigarrow a$. From previous discussion, $\mathbb{S}(a)$ can not be covered within finity layers, thus the $\mathbb{S}(b) \supset \mathbb{S}(a)$ also can't be covered within finity layers.
+	If $b \rightsquigarrow b$. Suppose it's a $t$-period cycle, then $b \in\mathbb{S}_{t}(b)$. From \cref{thm:layers-of-reduce-space-and-source-value-set}, we can just pick $a = \beta^{\Phi_1}\cdot b + \nabla_1\in\mathbb{S}_{t}(b)$, we have $a \rightsquigarrow b \not\rightsquigarrow a$. From previous discussion, $\mathbb{S}(a)$ can not be covered within finite layers, thus the $\mathbb{S}(b) \supset \mathbb{S}(a)$ also can't be covered within finite layers.
 \end{proof}
 
-\cref{thm:infinite-layers} demonstrates that we can never resolve the Collatz conjecture by any method of case analysis by number's patterns, especially remainders modulo some specially numbers, even if we partition the problem into various infinite sets. It's because different layers are in defferent patterns. Though we can tell a lot of patterns, and for any given layer, we can also explore its pattern, that's not enough at all.
+\cref{thm:infinite-layers} demonstrates that we can never resolve the Collatz conjecture by any method of case analysis by number's patterns, especially remainders modulo some specially numbers, even if we partition the problem into various infinite sets. It's because different layers are in different patterns. Though we can tell a lot of patterns, and for any given layer, we can also explore its pattern, that's not enough at all.
 
 Finally, let us introduce two notations to provide a perspective on a single source value and reinterpret the theorem \cref{thm:layers-of-reduce-space-and-source-value-set}.
 \begin{definition}

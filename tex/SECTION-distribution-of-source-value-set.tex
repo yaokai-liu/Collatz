@@ -17,14 +17,14 @@
 % 	Suppose $b\not\rightsquigarrow b$. For $H$ in \cref{thm:finite-layers-le-M} and $b\not\rightsquigarrow b$, we have
 % 	\[ \{\mathbb{S}(b) \le M\} =  \left\{\bigcup_{n=0}^{H-1}\mathbb{S}_{n}(b)\le M\right\} = \bigcup_{n=0}^{H-1}\{\mathbb{S}_{n}(b) \le M\}. \]
 % \end{corollary}
-\cref{thm:finite-layers-le-M} Tell us that we can explore how $H$ increase with $M$ and the density of $\mathbb{S}(b)$ to predic how many top branches in this system. From result in \cref{sec:collatz-character-and-collatz-core}, we can resolve the $H$ and calculate how many source values less than $M$.
+\cref{thm:finite-layers-le-M} Tell us that we can explore how $H$ increase with $M$ and the density of $\mathbb{S}(b)$ to periodic how many top branches in this system. From result in \cref{sec:collatz-character-and-collatz-core}, we can resolve the $H$ and calculate how many source values less than $M$.
 \begin{definition}\label{def:source-1-count-function}
-We denote $h(\bm{v}; a) =\log_{\beta}\frac{\alpha M + \gamma}{f(\bm{v}; a)}$. Accoding to \cref{def:source-value-function}, it is exactly
+We denote $h(\bm{v}; a) =\log_{\beta}\frac{\alpha M + \gamma}{f(\bm{v}; a)}$. According to \cref{def:source-value-function}, it is exactly
 \begin{equation}\label{equ:source-1-count-formula-1}
 	h(\bm{v}; a) = \log_{\beta}(\alpha M + \gamma) + n\log_{\beta}\alpha - \mathcal{V}_{n} - \log_{\beta}(a - \gamma\cdot\widetilde{\mathfrak{v}}_{n}).
 \end{equation}
 \end{definition}
-It remainds us to discussing the convergence of $\sum_{i=0}^{n-1}\alpha^{n-i-1}\beta^{-\mathcal{V}_{n}^{i}}$ and relationship between $\mathcal{V}_{n}$ and $\Phi_1$. But it will be discussing latter. Let's introduce a lemma to explain why we need a such function.
+It remains us to discussing the convergence of $\sum_{i=0}^{n-1}\alpha^{n-i-1}\beta^{-\mathcal{V}_{n}^{i}}$ and relationship between $\mathcal{V}_{n}$ and $\Phi_1$. But it will be discussing latter. Let's introduce a lemma to explain why we need a such function.
 \begin{theorem}\label{thm:source-one-set-card}
 	For $b = f(\bm{v}; a) \in \mathbb{S}_{n}(a) - \mathbb{S}_{\infty}$, we have
 	\[\card\{ \mathbb{S}_{1}(b) \le M \} = \left\lfloor  \frac{1}{\Phi_1} h(\bm{v}; a) \right\rfloor - \delta. \]
@@ -35,7 +35,7 @@ It remainds us to discussing the convergence of $\sum_{i=0}^{n-1}\alpha^{n-i-1}\
 	Thus
 	\[ k = \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor b}\right\rfloor = \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b} - \frac{\chr b}{\Phi_1}\right\rfloor \ge \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b}\right\rfloor - 1. \]
 	But $\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{\cor b} \le \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b}$, thus $k \le \left\lfloor\frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b}\right\rfloor$.
-	Finially, we have
+	Finally, we have
 	\[ \card\{ \mathbb{S}_{1}(b) \le M \} = k = \left\lfloor \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{b} \right\rfloor - \delta = \left\lfloor \frac{1}{\Phi_1} h(\bm{v}; a) \right\rfloor - \delta. \]
 	We denote $ H_{b} = \left\lfloor \frac{1}{\Phi_1} h(\bm{v}; a) \right\rfloor$ when $b = f(\bm{v}; a)$.
 \end{proof}

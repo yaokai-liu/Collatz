@@ -7,7 +7,7 @@ We will introduce a new kind of form to subsume those properties above. It's the
 Let $G(+, G)$ be a groupoid and $R(+, \cdot, R)$ be a ring.
 With these, we can define groupoid homomorphisms and their derivations from $G$ to $R$.
 \begin{definition}
-    Function $\mathcal{A}: G \to R$ is called a Cauchy or Lie, or exponention homomorphism, if $\forall a, b \in G$ that $a + b \in G$, there is $\mathcal{A}(a+b) = \mathcal{A}(a) \cdot \mathcal{A}(b)$.
+    Function $\mathcal{A}: G \to R$ is called a Cauchy or Lie, or exponentiation homomorphism, if $\forall a, b \in G$ that $a + b \in G$, there is $\mathcal{A}(a+b) = \mathcal{A}(a) \cdot \mathcal{A}(b)$.
 \end{definition}
 If $\forall b \in G$, there is $\mathcal{A}(b) = 0$, we called that $\mathcal{A}$ is a zero groupoid homomorphism, and denote $\mathcal{A} = 0$.
 Otherwise, we say $\mathcal{A} \ne 0$. And unless otherwise specified, all homomorphisms hereafter are supposed non-zero.
@@ -69,7 +69,7 @@ And we denote $\mathbb{P}(G) = \{ p \in G \mid p \text{ is inseparable}\}$. With
     Suppose $p \in \mathbb{P}(G)$. We say $\mathscr{D}(p)$ is a kernel on $p$ of $\mathscr{D}$.
 \end{definition}
 \begin{definition}
-    We say a set $\mathbb{T}(a)\subset G$ is a partition of $a$, if $\forall c \in \mathbb{T}(a)$, $\exists b, d \in G$, such that $a = b + c + d$ and $\sum_{c\in \mathbb{T}(a)}c = a$, here the summation by order.  We call $c$ is a part of $a$, and denote $c\subset a$, denote $a\backslash c = b$ and $c/a = d$. If $\forall c \in \mathbb{T}(a)$, there is $c\in\mathbb{P}(G)$, then we also denote the partition as $\mathbb{P}(a)$. If $\card \mathbb{T}(a) <\infty$, then we call $\mathbb{T}(a)$ is a finity partition.\newline
+    We say a set $\mathbb{T}(a)\subset G$ is a partition of $a$, if $\forall c \in \mathbb{T}(a)$, $\exists b, d \in G$, such that $a = b + c + d$ and $\sum_{c\in \mathbb{T}(a)}c = a$, here the summation by order.  We call $c$ is a part of $a$, and denote $c\subset a$, denote $a\backslash c = b$ and $c/a = d$. If $\forall c \in \mathbb{T}(a)$, there is $c\in\mathbb{P}(G)$, then we also denote the partition as $\mathbb{P}(a)$. If $\card \mathbb{T}(a) <\infty$, then we call $\mathbb{T}(a)$ is a finite partition.\newline
     When $b\subset a$, we also use $\mathbb{T}(b)$ to present the limitation of $\mathbb{T}(a)$ to $b$.
 \end{definition}
 \begin{proposition}
@@ -136,9 +136,9 @@ And we denote $\mathbb{P}(G) = \{ p \in G \mid p \text{ is inseparable}\}$. With
 \begin{example}\label{exa:continous-situation-with-kernel-independent}
     Also using the groupoid and functions. Define
     \[ \mathfrak{V}[a, b] = \int_{a}^{b}\mathcal{F}[a, x]\mathcal{G}[x,b]\rmd x. \]
-    Then $\mathfrak{V} \in \partial(\mathcal{F}, \mathcal{G})$. We consider $f(x) = \mathcal{F}[x, x + \rmd x]$ and $g(x) = \mathcal{G}[x, x + \rmd x]$. If there is another function $t(x) = \mathcal{T}[x, x + \rmd x]  \not\equiv 0$ such that $f(x)t(x + \rmd x) - t(x)g(x) = \rmd x$, accoding to \cref{thm:homologic-theorem-of-derivations}, we also have
+    Then $\mathfrak{V} \in \partial(\mathcal{F}, \mathcal{G})$. We consider $f(x) = \mathcal{F}[x, x + \rmd x]$ and $g(x) = \mathcal{G}[x, x + \rmd x]$. If there is another function $t(x) = \mathcal{T}[x, x + \rmd x]  \not\equiv 0$ such that $f(x)t(x + \rmd x) - t(x)g(x) = \rmd x$, according to \cref{thm:homologic-theorem-of-derivations}, we also have
     \[ \mathfrak{V}[a, b] = \mathcal{F}[a, b]\cdot t(b) - t(a)\cdot\mathcal{G}[a, b], \]
-    which is also a difference of powers with different coefficients. However, in practice, with different step length $\rmd x$, the $s(x)$ and $t(x)$ are variable. Actually, to analytically resolve the $t(x)$ is as hard as to resolve the integral. But it may have a better behaivor in numeric methods.
+    which is also a difference of powers with different coefficients. However, in practice, with different step length $\rmd x$, the $s(x)$ and $t(x)$ are variable. Actually, to analytically resolve the $t(x)$ is as hard as to resolve the integral. But it may have a better behavior in numeric methods.
 \end{example}
 
 \begin{definition}
