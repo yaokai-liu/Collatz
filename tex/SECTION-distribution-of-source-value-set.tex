@@ -42,12 +42,11 @@ It remains us to discussing the convergence of $\sum_{i=0}^{n-1}\alpha^{n-i-1}\b
 \begin{example}
 	For $a \in \widehat{\mathbb{N}}_{\beta} - \mathbb{S}_{\infty}$ and $a\not\rightsquigarrow a$, we have
 	\begin{align*}
-		\card\{ \mathbb{S}_{2}(a) \le M \}  &= \sum_{a^{(k)}\in\mathbb{S}_1(a)}^{a^{(k)}\not\in\mathbb{S}_{\infty}} \card\{ \mathbb{S}_{1}(a^{(k)}) \le M \} = \frac{\alpha - 1}{2\alpha}H_a^2 + O\left(H_a\right).
+		\card\{ \mathbb{S}_{2}(a) \le M \} = \frac{\alpha - 1}{2\alpha}H_a^2 + O\left(H_a\right).
 	\end{align*}
-	Here $a^{(k)} = f((\chr a + k\Phi_1); a) = \frac{1}{\alpha}(\beta^{k\Phi_1 + \chr a} \cdot a - \gamma)$.
 \end{example}
 \begin{proof}
-	From \cref{thm:source-one-set-card}, we have
+	Let $a^{(k)} = f((\chr a + k\Phi_1); a) = \frac{1}{\alpha}(\beta^{k\Phi_1 + \chr a} \cdot a - \gamma)$. From \cref{thm:source-one-set-card}, we have
 	\begin{align*}
 		\card\{ \mathbb{S}_{1}(a^{(k)}) \le M \} &= \left\lfloor \frac{1}{\Phi_1}\left(\log_{\beta}\frac{\alpha M + \gamma}{a - \widetilde{\mathfrak{a}^{(k)}}_{1}}\right) + \frac{1}{\Phi_1}\log_{\beta}\alpha  - k \right\rfloor - \delta^{(2)}_{k} \\
 		&= \left\lfloor \frac{1}{\Phi_1}\log_{\beta}\frac{\alpha M + \gamma}{a} \right\rfloor - k + O(1) \\
@@ -75,15 +74,17 @@ And $h(\bm{v}; a) = h_{1}(\bm{v}; a) - h_{2}(\bm{v}; a)$. When $a$ is given but 
 $h_{2}(\bm{v}; a)$ requires $a - \gamma\cdot\widetilde{\mathfrak{v}}_{n} > 0$ which requires $\norm{\bm{v}}_{1,\rm{acc}}$ not too small, and $h_{1}(\bm{v}; a)$ requires $\mathcal{V}_{n}$ not too large (controlled by $M$ and $n$).
 
 In \cref{exa:approximate-formula-n-far-less-M}, we have ignored the $\widetilde{\mathfrak{v}}_{n}$, and hence a lot of source values escape our counting.
-So we have to reconsider when $0 < a - \gamma\cdot\widetilde{\mathfrak{v}}_{n} \ll 1$ which means $\widetilde{\mathfrak{v}}_{n}$ very to $a/\gamma$. They provide a lot of positive contributions to final $h(\bm{v};a)$.
+So we have to reconsider when $0 < a - \gamma\cdot\widetilde{\mathfrak{v}}_{n} \ll 1$ which means $\widetilde{\mathfrak{v}}_{n}$ very close to $a/\gamma$. They provide a lot of positive contributions to final $h(\bm{v};a)$.
 
 At first we have to specify that when $n \to \infty$, the $M$ remains constant. And $a$ should be constant regardless of how $M$ or $n$ varies. Obverse that
-\[ \widetilde{\mathfrak{v}}_{n} = \beta^{-v_{n}}\sum_{i=0}^{n-1}\alpha^{n-i-1}\beta^{-\mathcal{V}_{n-1}^{i}} = \beta^{-v_{n}}\sum_{i=0}^{n-1}\prod_{j = i}^{n-2}\alpha/\beta^{v_{j+1}}.  \]
+\[ \widetilde{\mathfrak{v}}_{n} = \frac{1}{\beta^{v_{n}}}\sum_{i=0}^{n-1}\frac{\alpha^{n-i-1}}{\beta^{\mathcal{V}_{n-1}^{i}}} = \frac{1}{\beta^{v_{n}}}\sum_{i=0}^{n-1}\prod_{j = i}^{n-2}\alpha/\beta^{v_{j+1}}.  \]
 If $\norm{\bm{v}}_1\le \log_{\beta}\alpha$, then $\exists N > 0$ such that $\forall n > N$, there is $\prod_{j = i}^{n-2}\alpha/\beta^{v_{j+1}} \ge 1$, which means $\widetilde{\mathfrak{v}}_{n} \to \infty$. Thus, we have to ensure $\norm{\bm{v}}_1 > \log_{\beta}\alpha$ which derives $n\log_{\beta}\alpha - \mathcal{V}_{n} < 0$.
 
-According to \cref{prop:chr-vary}, perturbing a single entry of $\bm{v}$, suppose $v'_{s} = v_{s} + k\Phi_1$, we have $\forall i < s$, there is $\abs{v'_{i} - v_{i}} \le \Phi_1$. Thus we can use $\widetilde{\mathfrak{v}}_{s}$ to evaluate $\widetilde{\mathfrak{v}}'_{s}$. Using notation similar to that in \cref{thm:vary-rule}, we obtain
-\[ \nabla_s\cdot\widetilde{\mathfrak{v}}_{n} = \widetilde{\mathfrak{v}}'_{n} - \widetilde{\mathfrak{v}}_{n} \le \beta^{-\Phi_1} \cdot \widetilde{\mathfrak{v}}_{s} \cdot  (\beta^{-k\Phi_1} - 1) \cdot \alpha^{n-s}\beta^{-\mathcal{V}^{s}_{n}}. \]
-This indicates that with the $s$ increasing from $1$ to $n$, the variation is getting larger on influence on the series. Thus to keep $a - \gamma\cdot\widetilde{\mathfrak{v}}_{n} \ll 1$, the $s$ cannot increase very large and $k$ also should be very finite, or else the $\gamma\cdot\widetilde{\mathfrak{v}}_{n}$ will significantly leave $a$, then $h_{2}(\bm{v};a)$ getting positive and hence finite.
+According to \cref{prop:chr-vary}, perturbing a single entry of $\bm{v}$, suppose $v'_{s} = v_{s} + k\Phi_1$, then $\forall i > s$, there is $v'_{i} = v_{i}$ and $\forall i \le s$, there is $\abs{v'_{i} - v_{i}} \le 2\Phi_1$. From the definition of $\widetilde{\mathfrak{v}}_{n}$, we obtain
+\begin{align*}
+	\widetilde{\mathfrak{v}}'_{n} - \widetilde{\mathfrak{v}}_{n} = \Delta\widetilde{\mathfrak{v}}_{n} = \sum_{k=0}^{n-1}\frac{\alpha^{n-k-1}}{\beta^{\mathcal{V}_n^{k}}}\left(\frac{1}{\beta^{\Delta\mathcal{V}_n^{k}}} - 1\right) = \sum_{k=0}^{s}\frac{\alpha^{n-k-1}}{\beta^{\mathcal{V}_n^{k}}}\left(\frac{1}{\beta^{\Delta\mathcal{V}_n^{k}}} - 1\right).
+\end{align*}
+This indicates that with the $s$ increasing from $1$ to $n$, the variation is getting larger on influence on the series. Thus to keep $0 < a - \gamma\cdot\widetilde{\mathfrak{v}}_{n} \ll 1$, i.e. $\gamma\cdot\widetilde{\mathfrak{v}}_{n} \to a^{-}$, the $s$ cannot increase very large and $k$ also should be strictly bounded, or else the $\gamma\cdot\widetilde{\mathfrak{v}}_{n}$ will significantly leave $a$, then $h_{2}(\bm{v};a)$ getting positive and hence finite, which reduces precisely to the case of \cref{exa:approximate-formula-n-far-less-M}.
 \begin{lemma}
 	Given $0 < c \le 1$, we have $\frac{\card\{b \in \mathbb{S}_{n}(a)\mid a - \gamma\cdot\widetilde{\mathfrak{b}}_{n} \le c \text{ and } b \le M \}}{\card\{b \in \mathbb{S}_{n}(a)\mid b \le M \}} \sim O(c^{n})$.
 \end{lemma}

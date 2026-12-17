@@ -119,10 +119,10 @@ This article involves many terms like $\textstyle \sum_{i = 0}^{k - 1}\beta^{\ma
 \begin{definition}\label{definition:collatz-complement}
     Given a sequence of number $\{v_{i}\}\subset\mathbb{N}$, finite or infinite terms, we have $\mathcal{V}_{n}^{m}$. Now we define $\mathfrak{V}_n^{m}$ called Collatz complement of $\{v_{i}\}$ at $n$ relative to $m$ with
     \[ \mathfrak{V}_n^{m} = \sum_{i = m}^{n - 1}\beta^{\mathcal{V}_i^{m}}\cdot\alpha^{n-i-1} \in \mathbb{N}. \]
-    And define $\mathfrak{v}_n^{m}$ called reduced Collatz complement and $\widetilde{\mathfrak{v}}_{n}^{m}$ called normalized reduced Collatz complement of $\{v_{i}\}$ at $n$ relative to $m$ with
+    And define $\mathfrak{v}_n^{m}$ called reduced Collatz complement and $\widetilde{\mathfrak{v}}_{n}^{m}$ called co-reduced Collatz complement of $\{v_{i}\}$ at $n$ relative to $m$ with
     \begin{align*}
         \mathfrak{v}_n^{m} &= \frac{\mathfrak{V}_n^{m}}{\alpha^{n-1}} = \sum_{i = m}^{n - 1}\frac{\beta^{\mathcal{A}_i^{m}}}{\alpha^{i}}, \\
-        \widetilde{\mathfrak{v}}_{n}^{m} &= \sum_{i=m}^{n-1}\frac{\alpha^{n-i-1}}{\beta^{\mathcal{V}_{n}^{i}}} = \mathfrak{A}_n^{m} / \frac{\beta^{\mathcal{A}_{n}^{m}}}{\alpha^{n-m}}.
+        \widetilde{\mathfrak{v}}_{n}^{m} &= \frac{\mathfrak{A}_n^{m}}{\beta^{\mathcal{A}_{n}^{m}}} = \sum_{i=m}^{n-1}\frac{\alpha^{n-i-1}}{\beta^{\mathcal{V}_{n}^{i}}}.
     \end{align*}
     Also, they can be omitted the superscript $m$ when $m = 0$ that $\mathfrak{V}_n = \mathfrak{V}_n^{0}$, $\mathfrak{v}_n = \mathfrak{v}_n^{0}$, and $\widetilde{\mathfrak{v}}_n = \widetilde{\mathfrak{v}}_n^{0}$.
 \end{definition}

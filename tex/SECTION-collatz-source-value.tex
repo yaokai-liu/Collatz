@@ -17,6 +17,9 @@ With these we have
     $a\rightsquigarrow a$ and $a \rightsquigarrow b$, then $b \rightsquigarrow a \rightsquigarrow b$.
 \end{proposition}
 \begin{proposition}
+    $f_{n}(\bm{v}; b) = \frac{\beta^{\mathcal{V}_n}}{\alpha^{n}}\cdot\left(b - \gamma \cdot \widetilde{\mathfrak{v}}_{n}\right)$.
+\end{proposition}
+\begin{proposition}
     If $\mathfrak{v}_{n}$ follow the requirements of \cref{theorem:any-presequence}, then we will have $\beta \nmid f_{n}(\bm{v})$.
 \end{proposition}
 \begin{proposition}
@@ -67,6 +70,10 @@ Here
 \begin{remark}
 Though $\Delta\bm{v} \in \mathbb{Z}^{n}$, we still require $\bm{v} + \Delta\bm{v} \in\mathbb{N}^{n}$.
 \end{remark}
+\begin{corollary}\label{cor:vary-rule-with-nabla-normalized-reduced-complement}
+    $f_{n}(\bm{v} + \Delta\bm{v}) = \beta^{\Delta\mathcal{V}_{n}}\cdot \left(f_{n}(\bm{v}) + \gamma\cdot\beta^{\mathcal{V}_n}\cdot\nabla\cdot\widetilde{\mathfrak{v}}_{n}\right)$, where
+    \[ \nabla\cdot\widetilde{\mathfrak{v}}_{n} = \sum_{k=0}^{n-1}\frac{\alpha^{n-k-1}}{\beta^{\mathcal{V}_n^{k}}}\left(\beta^{\Delta\mathcal{V}_n^{k}} - 1\right) \]
+\end{corollary}
 \begin{corollary}
     Suppose $f_{n}(\bm{v})\in\mathbb{N}$, then $f_{n}(\bm{v} + \Delta\bm{v})\in\mathbb{N} \Leftrightarrow \alpha^{n} \mid \gamma\cdot\nabla\cdot\mathfrak{V}_{n}$.
 \end{corollary}
